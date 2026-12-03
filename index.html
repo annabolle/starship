@@ -1496,7 +1496,7 @@ $("#openPal").addEventListener("click",openPalette);
 /* ---------- PWA: offline state + service worker (skipped inside embeds) ---------- */
 const net=()=>document.body.classList.toggle("is-offline",!navigator.onLine);
 addEventListener("online",net);addEventListener("offline",net);net();
-try{if("serviceWorker" in navigator&&window.top===window&&/^https:|^http:\/\/localhost/.test(location.href))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(_){}
+try{if("serviceWorker" in navigator&&window.top===window&&/^https:|^http:\/\/localhost/.test(location.href)){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)location.reload();had=true;});}}catch(_){}
 
 render();
 })();
