@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="ch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#CFCFDB"/><stop offset=".48" stop-color="#7C7C93"/>
+      <stop offset=".56" stop-color="#F7F7FB"/><stop offset=".75" stop-color="#5D5D75"/><stop offset="1" stop-color="#B9B9C9"/>
+    </linearGradient>
+    <linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E3E55" stop-opacity=".0"/><stop offset="1" stop-color="#3E3E55" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="orb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7B5CFF"/><stop offset=".55" stop-color="#5A36F2"/><stop offset="1" stop-color="#6945FF"/></linearGradient>
+    <radialGradient id="lime" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F4FFE6"/><stop offset=".45" stop-color="#ADFF61"/><stop offset="1" stop-color="#6FBF2A"/></radialGradient>
+    <clipPath id="star"><path d="M50 3C51.6 40 54.2 47.6 92 51C54.2 54.4 51.6 62 50 99C48.4 62 45.8 54.4 8 51C45.8 47.6 48.4 40 50 3Z"/></clipPath>
+    <clipPath id="front"><rect x="-30" y="53" width="160" height="70" transform="rotate(-20 50 53)"/></clipPath>
+  </defs>
+  <ellipse cx="50" cy="53" rx="45" ry="12.5" transform="rotate(-20 50 53)" fill="none" stroke="url(#orb)" stroke-width="3.6" opacity=".9"/>
+  <g clip-path="url(#star)">
+    <rect width="100" height="100" fill="url(#ch)"/>
+    <path d="M50 51L100 51L50 100Z" fill="url(#dk)"/>
+    <path d="M50 51L0 51L50 0Z" fill="#fff" opacity=".35"/>
+    <path d="M50 3L50 99M8 51L92 51" stroke="#fff" stroke-width=".8" opacity=".7"/>
+  </g>
+  <ellipse cx="50" cy="53" rx="45" ry="12.5" transform="rotate(-20 50 53)" fill="none" stroke="url(#orb)" stroke-width="4.2" clip-path="url(#front)"/>
+  <circle cx="84" cy="32" r="6.8" fill="url(#lime)"/>
+</svg>

@@ -21,11 +21,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Starship", "url": "https://annabolle.github.io/starship/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Starship?", "acceptedAnswer": {"@type": "Answer", "text": "Starship helps start-ups hire interns and working students through people they already know. It looks at the LinkedIn networks your team links, finds the students in them, ranks them for your role and shows which colleague knows each student best. That colleague makes a personal intro."}}, {"@type": "Question", "name": "How does Starship find students?", "acceptedAnswer": {"@type": "Answer", "text": "Colleagues, alumni and friends upload their LinkedIn connections export. Starship merges duplicates, keeps students and recent grads, filters them by your must-haves and ranks them by fit."}}, {"@type": "Question", "name": "What is the closeness score?", "acceptedAnswer": {"@type": "Answer", "text": "It shows how well a colleague knows a student, from 0 to 100. It counts time spent together: semesters in the same programme, group projects, study groups, months worked together and how long they've been connected. Only colleagues with 40 or more are asked for an intro."}}, {"@type": "Question", "name": "Do students have to sign up?", "acceptedAnswer": {"@type": "Answer", "text": "No. A student hears about Starship from someone they know, through a personal message with a link. They can say yes and share a CV without an account. A profile is optional, for students who want more intros or want to introduce friends."}}, {"@type": "Question", "name": "Does Starship send messages for me?", "acceptedAnswer": {"@type": "Answer", "text": "Never. The colleague sends the intro themselves on WhatsApp, by email or on LinkedIn. Starship only prepares the text, which they can edit. There's no scraping and no automated messages."}}, {"@type": "Question", "name": "Which data does Starship use?", "acceptedAnswer": {"@type": "Answer", "text": "Only public profile fields: name, current role, employer and school. Never messages, emails or phone numbers. Students are told in the first message why Starship has their name and can opt out right there."}}, {"@type": "Question", "name": "When does a start-up see a CV?", "acceptedAnswer": {"@type": "Answer", "text": "Only after the student says yes. Until then the start-up sees the public profile and why the student fits, nothing else."}}, {"@type": "Question", "name": "How long is data kept?", "acceptedAnswer": {"@type": "Answer", "text": "Students who don't become an intro are deleted after 30 days. Anyone can request a copy of their data or delete everything at any time."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Students and connectors use Starship for free. Start-ups pay nothing until their first hire, then €49 a month (Startup) or €149 a month (Scale-up), billed annually."}}, {"@type": "Question", "name": "Who's behind Starship?", "acceptedAnswer": {"@type": "Answer", "text": "Starship is built by students at ESCP Berlin. This demo shows an imaginary case: Lobo, a Berlin start-up, hiring a marketing working student from our class network."}}]}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/logo-128.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="icon" href="assets/logo-128.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <style>
 /* Layout: a macOS app window floating on a flat lime wallpaper (dark: deep violet). One bold move: lime + violet + sticker pastels from the deck theme. No gradients.
     Traffic lights + toolbar on top, translucent sidebar, opaque content pane.
@@ -49,7 +49,7 @@
   --night:#0A0A0F; --wall:#ADFF61; --wall-ink:#0A0A0F;
   --press:#4A26D9; --lime-press:#7DC93A;
   --pink-soft:#FFE1F4; --pink-ink:#9C1468; --sky-soft2:#DDEEFF; --sky-ink:#0B4C9C; --lime-soft2:#E6FFC9; --lime-ink:#2C5A00;
-  --f-display:"Unbounded","Arial Rounded MT Bold",-apple-system,system-ui,sans-serif;
+  --f-display:"Plus Jakarta Sans","Arial Rounded MT Bold",-apple-system,system-ui,sans-serif;
   --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-mono:"SF Mono",ui-monospace,Menlo,Monaco,"Courier New",monospace;
   --e-out:cubic-bezier(.25,.46,.45,.94); --e-spring:cubic-bezier(.34,1.56,.64,1);
@@ -980,6 +980,23 @@ a.hire{color:var(--t-1)}a.hire:hover,.bar-row.lk:hover{background:var(--p50)}
 .kpis.lk>a:first-child{border-left:0;padding-left:0}.kpis.lk>a:hover b{text-decoration:underline}
 @media (max-width:980px){.srow{grid-template-columns:auto minmax(0,1fr) auto;row-gap:8px}.sr-v,.sr-l,.sr-a{grid-column:2/-1}.sr-a{justify-content:flex-start}}
 @media (max-width:760px){.kpis.lk{grid-template-columns:minmax(0,1fr)}.kpis.lk>a{border-left:0;border-top:1px solid var(--line);padding:12px 0}.kpis.lk>a:first-child{border-top:0}}
+/* Deck v3 brand: chrome star logo with orbit, Plus Jakarta Sans, light lavender title look with a white orbit */
+h1,h2,.brand{font-family:var(--f-display);letter-spacing:-.03em}
+h1{font-weight:800}
+.brand{font-weight:800;font-size:17px}
+.brand img,.tb-home img,.lo-logo{width:34px;height:34px;object-fit:contain;margin:-3px 0}
+.s-top .brand{font-size:19px}.s-top .brand img{width:34px;height:34px}
+.hero{background:radial-gradient(45% 70% at 0% 100%,rgba(173,255,97,.45) 0%,rgba(173,255,97,0) 70%),radial-gradient(55% 70% at 100% 0%,rgba(123,92,255,.55) 0%,rgba(123,92,255,0) 70%),linear-gradient(135deg,#F8F6FF 0%,#EEE8FF 45%,#D9CCFF 100%);background-color:#EEE8FF;color:#0A0A0F;box-shadow:0 20px 50px rgba(105,69,255,.15);overflow:hidden}
+.hero::before{content:"";position:absolute;left:-8%;right:-6%;top:12%;bottom:6%;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 24px rgba(255,255,255,.9),inset 0 0 24px rgba(255,255,255,.6);transform:rotate(-12deg);pointer-events:none}
+.hero>*:not(.spark){position:relative}
+.hero h1{color:#0A0A0F}.hero h1 span{color:#6945FF}
+.hero p.lede{color:#3A3650}
+.hero .tag{background:#fff!important;color:#5A36F2!important;box-shadow:0 0 0 1px rgba(105,69,255,.25)}
+.hero .btn.lime{background:#6945FF;color:#fff;box-shadow:0 2px 0 #4A26D9}
+.hero .btn.sec{background:#fff;color:#0A0A0F;box-shadow:0 0 0 1px rgba(10,10,15,.12),0 2px 0 rgba(10,10,15,.12)}
+.hero .spark{fill:#6945FF;opacity:.6}
+.hero-list{transform:rotate(1.2deg);box-shadow:0 18px 40px rgba(105,69,255,.2)}
+.cta-end h2 span{color:#ADFF61}
 /* Installed PWA: no faux chrome, fill the window, use the title bar */
 @media (display-mode: standalone),(display-mode: window-controls-overlay),(display-mode: fullscreen){
   .desktop{padding:0}
@@ -1351,7 +1368,7 @@ function vSite(){
   <section id="top" class="hero s-hero" aria-labelledby="h-hero">
     ${STAR_SVG("a")}${STAR_SVG("b")}${STAR_SVG("c")}
     <div><span class="tag" style="background:#ADFF61;color:#0A0A0F">Warm intros for student hiring</span>
-      <h1 id="h-hero">Your next star hire is <span>closer than you think.</span></h1>
+      <h1 id="h-hero">Your next perfect hire is already in <span>your orbit.</span></h1>
       <p class="lede">Starship finds the students your team already knows. The colleague who knows them best makes the intro.</p>
       <div class="row"><a class="btn lime lg" href="#brief">Start hiring</a><a class="btn sec lg" href="#how" data-jump="how">How it works</a></div></div>
     <div class="hero-list"><p class="crumb">lobo / <b>marketing working student</b></p>
@@ -1402,7 +1419,7 @@ function vSite(){
   <section id="faq" class="faq" aria-labelledby="h-faq"><div class="s-h"><h2 id="h-faq">Frequently asked questions</h2></div>
     <div class="faq-l">${FAQ.map(([q,a],i)=>`<details ${i===0?"open":""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>
 
-  <section class="cta-end"><h2>Great hires are already in your <span>orbit</span>.</h2><a class="btn lime lg" href="#brief">Start hiring</a></section>
+  <section class="cta-end"><h2>Your next perfect hire is already in <span>your orbit.</span></h2><a class="btn lime lg" href="#brief">Start hiring</a></section>
   </main></div>
   <footer class="s-foot"><div class="s-wrap"><span>${LOGO} Starship · ESCP Berlin Demo Day, 4 Dec 2026</span><span>Clickable MVP v0.7 · Lobo is an imaginary case</span></div></footer>`;
 }
