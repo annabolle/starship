@@ -1892,7 +1892,7 @@ function syncBrief(){const r=S.role,g=id=>$("#"+id);if(!g("f-title"))return;r.ti
   r.start=g("f-start").value;r.city=g("f-city").value||r.city;r.desc=g("f-desc").value;r.pay=g("f-pay").value;S.ad=g("f-ad").value;}
 const A={
   palette:()=>openPalette(),
-  fill:()=>{if(S.filling)return;syncBrief();S.filling=true;render(true);setTimeout(()=>{S.filling=false;fillRole();if(cur==="brief"){render(true);const g=$("#go");g&&g.focus();}toast("Fields filled from the ad");},600);},
+  fill:()=>{if(S.filling)return;syncBrief();S.filling=true;render(true);setTimeout(()=>{S.filling=false;fillRole();if(cur==="brief"){render(true);const g=$("#go");g&&g.focus({preventScroll:true});}toast("Fields filled from the ad");},600);},
   ask:()=>{if(S.intro&&!S.intro.declined)return;const c=cand(S.selected),w=viaId(c);if(!canAsk(c,w))return;if(S.con.paused&&w===connId())return;S.intro=newIntro(c.id,w);S.review=false;toast("Ask sent to "+tname(w));render(true);},
   review:()=>{S.review=!S.review;render(true);},
   interview:()=>{S.intro.stage=5;toast("Interview invite sent to "+first(cand(S.intro.cand).name));render(true);},
