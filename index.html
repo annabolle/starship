@@ -917,6 +917,49 @@ body.linkonly,body.linkonly .desktop{background:var(--bg-1)}
 .pn .btn{height:28px;width:30px;padding:0;font-size:15px}
 .dsec{scroll-margin-top:56px}
 @media (max-width:760px){.qbar{flex-direction:column}.rbar .cnt{margin-left:0}.dnav{position:static}}
+/* v0.7.2: calmer app. Mostly white; colour only as small accents. The gradient stays on the website and in the video. */
+body:not(.on-site),body:not(.on-site) .desktop{background:radial-gradient(50% 60% at 10% 0%,rgba(105,69,255,.10) 0%,rgba(105,69,255,0) 70%),radial-gradient(40% 50% at 100% 100%,rgba(173,255,97,.14) 0%,rgba(173,255,97,0) 70%);background-color:#F4F3F9;background-attachment:fixed}
+.win{box-shadow:0 0 0 1px var(--line-2),0 18px 50px rgba(30,27,46,.10)}
+.side{background:var(--paper);border-right:1px solid var(--line);color:var(--t-1)}
+.side .brand{color:var(--t-1)}
+.side .grp-h{color:var(--t-3)}
+.side .nav{color:var(--t-1)}.side .nav .ic{color:var(--t-2)}
+.side .nav:hover{background:var(--bg-2)}
+.side .nav.on{background:var(--p100);box-shadow:inset 3px 0 0 var(--accent)}.side .nav.on .ic{color:var(--accent-text)}
+.side .badge{color:var(--t-2)}.side .badge.dot{background:var(--accent);color:#fff}
+.side .plan{background:var(--bg-2);box-shadow:none;color:var(--t-2)}.side .plan b{color:var(--t-1)}
+.side .persona button{color:var(--t-1)}.side .persona button[aria-pressed="true"]{background:var(--p100);box-shadow:inset 0 0 0 1px var(--p300)}
+.item.on{background:var(--p50);color:var(--t-1);box-shadow:inset 0 0 0 1.5px var(--accent);border-radius:10px}
+.item.on .sub,.item.on .via{color:var(--t-2)}
+.item.on .av{background:var(--pink-soft);color:var(--pink-ink)}
+.item.on .tag{background:var(--accent-soft);color:var(--accent-text)}
+.item.on .plus{color:var(--accent-text)}
+.item.on .li{color:#0A66C2}.item.on .li:hover{background:rgba(10,102,194,.12)}
+.item.on .rk{background:var(--accent);color:#fff}
+.stabs a.on{background:var(--p100);color:var(--accent-text);box-shadow:inset 0 0 0 1px var(--p300)}
+.pills input:checked+span{background:var(--p100);color:var(--accent-text);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.opt-i.on{background:var(--p100);color:var(--accent-text)}.opt-i.add.on{color:var(--accent-text)}
+.gate button[aria-pressed="true"]{background:var(--p100);color:var(--accent-text);box-shadow:inset 0 0 0 2px var(--accent)}
+.gate button[aria-pressed="true"] small{color:var(--t-2)}
+.pipe>div.on,.pipe>button.on{background:var(--p100)}.pipe>div.on b,.pipe>button.on b{color:var(--accent-text)}
+.pipe>button.sel{box-shadow:inset 0 -3px 0 var(--accent)}
+.btn{background:var(--accent);box-shadow:0 2px 0 var(--press)}
+.btn:hover{background:var(--accent-h)}
+.btn.sec{background:var(--bg-el);box-shadow:0 0 0 1px var(--border-2),0 2px 0 var(--border-2)}
+.btn.lime{background:var(--lime);box-shadow:0 2px 0 #7DC93A}
+.btn.plain{background:transparent;box-shadow:none}
+.btn.red{background:#FF3B30;box-shadow:none}
+.bsec-h .n{background:var(--p100);color:var(--accent-text)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body:not(.on-site),:root:not([data-theme="light"]) body:not(.on-site) .desktop{background:#15102C}}
+:root[data-theme="dark"] body:not(.on-site),:root[data-theme="dark"] body:not(.on-site) .desktop{background:#15102C}
+/* Full screen: the app fills the browser like a real product, no faux window */
+html,body{margin:0}
+.desktop{padding:0!important;height:100%}
+.win{max-width:none;border-radius:0;box-shadow:none!important;animation:none}
+.side-top{display:none}
+.side-scroll{padding-top:16px}
+.side{grid-row:1/3}
+.pane{max-width:1240px}
 /* Installed PWA: no faux chrome, fill the window, use the title bar */
 @media (display-mode: standalone),(display-mode: window-controls-overlay),(display-mode: fullscreen){
   .desktop{padding:0}
@@ -1227,7 +1270,7 @@ function sidebar(v){
   const brand=`<a class="brand" href="#home">${LOGO}Starship</a>`;
   if(S.mode==="startup")return `${brand}
     <div class="grp"><div class="grp-h">Lobo</div>
-      ${n("dash")}${n("brief")}${n("roles","",`<span class="badge">${S.searched?2:1}</span>`)}${n("network","",`<span class="badge">8</span>`)}</div>
+      ${n("dash")}${n("brief")}${n("roles","",`<span class="badge">${ACTIVE_ROLES.length+(S.searched?1:0)}</span>`)}${n("network","",`<span class="badge">8</span>`)}</div>
     <div class="grp grp-end">${n("settings")}</div>
     <div class="plan"><b>Startup plan</b>${PAST_HIRES+liveHire()} hires this year · €49 a month, billed annually.</div>`;
   return `${brand}
@@ -1351,10 +1394,10 @@ function vDash(){
     :`<a class="lrow lk" href="#brief">${I("search","lg")}<div style="min-width:0"><b>No active search</b><div class="t2">Paste a job ad to find students your team knows.</div></div><span class="btn" data-primary>New search</span></a>`;
   const H=PAST_HIRES+hires;
   return `<div class="head"><div><span class="eyebrow">Lobo · Startup plan since August</span><h1>Hiring at Lobo</h1><p>Where your hiring stands, and who in your network is worth a look.</p></div><a class="btn" href="#brief">${I("search")} New search</a></div>
-  <div class="kpis"><div><b>${H}</b><span>hires through Starship</span></div><div><b>18 days</b><span>average time to hire</span></div><div><b>€${Math.round(588/Math.max(H,1))}</b><span>cost per hire this year</span></div><div><b>${active}</b><span>intros in progress</span></div></div>
+  <div class="kpis"><div><b>${H}</b><span>hires through Starship</span></div><div><b>18 days</b><span>average time to hire</span></div><div><b>€${Math.round(588/Math.max(H,1))}</b><span>cost per hire this year</span></div><div><b>${active+DEMO_ACTIVE}</b><span>intros in progress</span></div></div>
   <div class="two-l">
     <section>${secH("Your roles","",`<a class="lnk" href="#roles">All roles →</a>`)}
-      <div class="rows">${live}${PAST_ROLES.slice(0,3).map(r=>`<a class="lrow lk" href="#roles">${I(r.hire?"check":"calendar","lg")}<div style="min-width:0"><b>${esc(r.title)}</b><div class="t2">${esc(r.run)} · ${r.matched} matched · ${r.hire?`hired ${esc(r.hire.n)} via ${esc(tname(r.hire.via))}`:esc(r.why)}</div></div><span class="tag ${r.hire?"ok":""}">${r.hire?"Hired":"Paused"}</span></a>`).join("")}</div></section>
+      <div class="rows">${live}${ACTIVE_ROLES.map(r=>`<a class="lrow lk" href="#roles">${I("stars","lg")}<div style="min-width:0"><b>${esc(r.title)}</b><div class="t2">${esc(r.run)} · ${r.n[0]} matched · ${esc(r.next[1])}</div></div><span class="tag acc">Active</span></a>`).join("")}${PAST_ROLES.slice(0,2).map(r=>`<a class="lrow lk" href="#roles">${I(r.hire?"check":"calendar","lg")}<div style="min-width:0"><b>${esc(r.title)}</b><div class="t2">${esc(r.run)} · ${r.matched} matched · ${r.hire?`hired ${esc(r.hire.n)} via ${esc(tname(r.hire.via))}`:esc(r.why)}</div></div><span class="tag ${r.hire?"ok":""}">${r.hire?"Hired":"Paused"}</span></a>`).join("")}</div></section>
     <section>${secH("Top fields in your network",`What the ${fmt(STUDENTS)} students in your linked networks study.`)}
       <div class="bars">${FIELDS.map(([l,v])=>`<div class="bar-row" style="grid-template-columns:minmax(0,1fr) 90px 40px"><span>${l}</span><div class="track"><div class="fill us" style="width:${v/38*100}%"></div></div><span class="mono" style="text-align:right">${v}%</span></div>`).join("")}</div></section>
   </div>
@@ -1406,6 +1449,11 @@ const PAST_ROLES=[
   {id:"sales",title:"Sales working student",run:"14 Jul 2026",closed:"3 Aug 2026",matched:4,asked:3,intros:2,cvs:2,hires:1,days:20,hire:{n:"Mats Lindqvist",study:"MSc Management, ESCP Berlin",via:"laurens",note:"First hire through Starship"}},
   {id:"fin",title:"Finance intern",run:"2 Jun 2026",closed:"30 Jun 2026",matched:3,asked:2,intros:1,cvs:1,hires:0,days:0,hire:null,why:"Paused: the role moved to 2027"}];
 const PAST_HIRES=PAST_ROLES.filter(r=>r.hire).length;
+/* Other active searches at Lobo (mock-up, fictional students). n = how many students sit in each pipeline stage. */
+const ACTIVE_ROLES=[
+  {id:"content",title:"Content creator intern",run:"26 Nov 2026",meta:"6 months · full-time · Berlin",n:[8,1,0,1,0,1,0],next:["calendar","Interview with Paula Nowak on 9 Dec · introduced by Anna"]},
+  {id:"cs",title:"Customer success working student",run:"1 Dec 2026",meta:"16 h/week · hybrid",n:[6,1,1,0,0,0,0],next:["chat","Naomi answered about Tim Becker: vouches. Review the answer."]}];
+const DEMO_ACTIVE=ACTIVE_ROLES.reduce((a,r)=>a+r.n.slice(1,6).reduce((x,y)=>x+y,0),0);
 const liveHire=()=>S.intro&&S.intro.stage===HIRED?1:0;
 const PIPE=["Matched","Waiting on team","Answered","Intro sent","CV received","Interview","Hired"];
 function vRoles(){
@@ -1415,9 +1463,12 @@ function vRoles(){
       ${X&&!X.declined&&X.stage===1?`<p class="wait">${I("calendar")} Waiting on your team: <b>${esc(tname(X.via))}</b> is reviewing ${esc(first(cand(X.cand).name))}</p>`:X&&!X.declined&&X.stage===2?`<p class="wait ok">${I("check")} <b>${esc(tname(X.via))} answered.</b> Review the answer.</p>`:""}</a>`:"";
   return `<div class="head"><div><span class="eyebrow">Lobo</span><h1>Roles and intros</h1><p>Every search you've run, the students matched for it and where each intro stands.</p></div><a class="btn" href="#brief" ${S.searched?"":"data-primary"}>${I("search")} New search</a></div>
   ${S.searched?"":`<a class="newsearch" href="#brief">${I("search","lg")}<div><b>Start a new search</b><span class="t2">Paste a job ad. Your matches show up here right after the scan.</span></div><span class="go">→</span></a>`}
-  ${secH("Active")}${live||`<p class="t2 emptyline">No active roles yet.</p>`}
+  ${secH("Active",`${ACTIVE_ROLES.length+(S.searched?1:0)} searches running.`)}${live}
+  ${ACTIVE_ROLES.map(r=>`<details class="role-row"><summary class="rr-t">${coAv(1)}<div><b>${esc(r.title)}</b><small>Started ${esc(r.run)} · ${esc(r.meta)}</small></div><span class="tag acc">Active · ${r.n[0]} matched</span></summary>
+    <div class="pipe mini">${PIPE.map((l,i)=>`<div class="${r.n[i]?"on":""}"><b>${r.n[i]}</b><span>${l}</span></div>`).join("")}</div>
+    <p class="wait ${r.next[0]==="chat"?"ok":""}">${I(r.next[0])} ${esc(r.next[1])} <span class="t3">· example data</span></p></details>`).join("")}
   ${secH("Past searches",`${PAST_HIRES} hires from ${PAST_ROLES.length} searches. Example data.`)}
-  ${PAST_ROLES.map(r=>`<details class="role-row closed"><summary class="rr-t"><span class="av lg ${r.hire?"ok":"acc"}">${esc(ini(r.title))}</span><div><b>${esc(r.title)}</b><small>${esc(r.run)} – ${esc(r.closed)} · ${r.matched} matched</small></div><span class="tag ${r.hire?"ok":""}">${r.hire?`Hired in ${r.days} days`:"Paused"}</span></summary>
+  ${PAST_ROLES.map(r=>`<details class="role-row closed"><summary class="rr-t"><span class="av lg ${r.hire?"ok":"acc"}">${esc(ini(r.title).toUpperCase())}</span><div><b>${esc(r.title)}</b><small>${esc(r.run)} – ${esc(r.closed)} · ${r.matched} matched</small></div><span class="tag ${r.hire?"ok":""}">${r.hire?`Hired in ${r.days} days`:"Paused"}</span></summary>
     <div class="pipe mini">${[["Matched",r.matched],["Asked team",r.asked],["Intros sent",r.intros],["CVs",r.cvs],["Hired",r.hires]].map(([l,v])=>`<div class="${v?"on":""}"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     ${r.hire?`<p class="wait ok">${I("check")} <b>${esc(r.hire.n)}</b> · ${esc(r.hire.study)} · introduced by ${esc(tname(r.hire.via))} · ${esc(r.hire.note)}</p>`:`<p class="wait">${I("calendar")} ${esc(r.why)}</p>`}</details>`).join("")}`;
 }
@@ -1483,7 +1534,7 @@ function vMatches(){
   const r=S.role,q=[...r.must,...r.langs,...r.schools].filter(Boolean),qs=q.slice(0,5);
   const fchip=(k,l)=>`<button type="button" class="fchip" data-flt="${k}" aria-pressed="${!!S.flt[k]}">${S.flt[k]?I("check"):""}${l}</button>`;
   const anyF=S.flt.strong||S.flt.open||S.flt.saved||S.stageF;
-  return `<nav class="stabs" aria-label="Your searches"><a class="on" href="#matches" aria-current="page">${I("search")}<span>${esc(r.title||ROLE0.title)}</span><small>Active · ${all.length}</small></a>${PAST_ROLES.slice(0,2).map(p=>`<a href="#roles">${I("check")}<span>${esc(p.title)}</span><small>${p.hire?"Hired":"Closed"}</small></a>`).join("")}<a class="add" href="#brief">${I("plus")}<span>New search</span></a></nav>
+  return `<nav class="stabs" aria-label="Your searches"><a class="on" href="#matches" aria-current="page">${I("search")}<span>${esc(r.title||ROLE0.title)}</span><small>Active · ${all.length}</small></a>${ACTIVE_ROLES.map(p=>`<a href="#roles">${I("search")}<span>${esc(p.title)}</span><small>Active · ${p.n[0]}</small></a>`).join("")}${PAST_ROLES.slice(0,1).map(p=>`<a href="#roles">${I("check")}<span>${esc(p.title)}</span><small>${p.hire?"Hired":"Closed"}</small></a>`).join("")}<a class="add" href="#brief">${I("plus")}<span>New search</span></a></nav>
   <div class="qbar"><div class="q-l"><h1>${esc(r.title||ROLE0.title)}</h1><div class="q-chips">${[r.hours,r.city].filter(Boolean).map(x=>`<span class="qc lite">${esc(x)}</span>`).join("")}${qs.map(x=>`<span class="qc">${esc(x)}</span>`).join("")}${q.length>qs.length?`<span class="qc lite">+${q.length-qs.length} more</span>`:""}</div>
     <p class="q-f">${fmt(MERGED)} contacts → ${fmt(STUDENTS)} students → ${MUST} meet the must-haves → <b>${all.length} shortlisted</b></p></div>
     <a class="btn sec" href="#brief">${I("doc")} Edit search</a></div>
