@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Starship MVP</title>
+<title>Starship · Hire students your team already knows</title>
+<link rel="canonical" href="https://annabolle.github.io/starship/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Starship · Hire students your team already knows">
+<meta property="og:description" content="Warm intros for student hiring. Starship finds the interns and working students in your team's networks, and the colleague who knows them best makes the intro.">
+<meta property="og:url" content="https://annabolle.github.io/starship/">
+<meta property="og:image" content="https://annabolle.github.io/starship/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Starship: warm intros for student hiring. Clickable MVP for ESCP Demo Day.">
+<meta name="description" content="Hire interns and working students through people you already know. Starship scans your team's LinkedIn networks, ranks students by fit and finds the colleague who knows them best. Free until your first hire.">
 <meta name="theme-color" content="#ADFF61" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191233" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Starship">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Starship", "url": "https://annabolle.github.io/starship/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Starship?", "acceptedAnswer": {"@type": "Answer", "text": "Starship helps start-ups hire interns and working students through people they already know. It scans the LinkedIn networks your team links, finds the students in them, ranks them for your role and shows which colleague knows each student best. That colleague makes a personal intro."}}, {"@type": "Question", "name": "How does Starship find students?", "acceptedAnswer": {"@type": "Answer", "text": "Colleagues, alumni and friends upload their LinkedIn connections export. Starship merges duplicates, keeps students and recent grads, filters them by your must-haves and ranks them by fit. Only public profile fields are used."}}, {"@type": "Question", "name": "Do students have to sign up?", "acceptedAnswer": {"@type": "Answer", "text": "No. A student hears about Starship from someone they know, through a personal message with a link, and can say yes and share a CV without an account."}}, {"@type": "Question", "name": "Does Starship send messages for me?", "acceptedAnswer": {"@type": "Answer", "text": "Never. The colleague sends the intro themselves on WhatsApp, by email or on LinkedIn."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Students and connectors use Starship for free. Start-ups pay nothing until their first hire, then 49 euros a month (Startup) or 149 euros a month (Scale-up), billed annually."}}]}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo-128.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -22,8 +31,9 @@
     Traffic lights + toolbar on top, translucent sidebar, opaque content pane.
    Installed as a PWA the faux window chrome disappears and the app fills the window. Light and dark are tuned separately, not inverted. */
 :root{
-  --bg-1:#FFFFFF; --bg-2:#F5F5F7; --bg-3:#E8E8ED; --bg-el:#FFFFFF;
-  --t-1:#1D1D1F; --t-2:#6E6E73; --t-3:#A1A1A6;
+  --bg-1:#F7F6FB; --bg-2:#EEECF6; --bg-3:#E2DFEE; --bg-el:#FDFDFB;
+  --t-1:#1E1B2E; --t-2:#635F78; --t-3:#9C98AE;
+  --site-bg:#F8F8F5;
   --border:rgba(0,0,0,.08); --border-2:rgba(0,0,0,.15);
   --hover:rgba(0,0,0,.04); --active:rgba(0,0,0,.08);
   --accent:#6945FF; --accent-h:#5631F0; --accent-soft:rgba(105,69,255,.10); --accent-text:#5A36F2; --on-accent:#FFFFFF;
@@ -31,7 +41,7 @@
   --lime:#ADFF61; --on-lime:#0A0A0F;
   --orange:#C45500; --orange-soft:rgba(255,149,0,.14);
   --sky:#0A6CD6; --sky-soft:rgba(0,122,255,.10);
-  --side:rgba(246,246,248,.74); --bar:rgba(255,255,255,.78); --float:rgba(255,255,255,.82);
+  --side:rgba(240,238,248,.78); --bar:rgba(250,249,253,.82); --float:rgba(252,251,255,.88);
   --sh-sm:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.06);
   --sh-md:0 0 0 .5px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.10);
   --sh-lg:0 0 0 .5px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.08),0 8px 30px rgba(0,0,0,.14),0 24px 60px rgba(0,0,0,.08);
@@ -45,15 +55,16 @@
   --e-out:cubic-bezier(.25,.46,.45,.94); --e-spring:cubic-bezier(.34,1.56,.64,1);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg-1:#1C1C1E; --bg-2:#2C2C2E; --bg-3:#3A3A3C; --bg-el:#2C2C2E;
-  --t-1:#F5F5F7; --t-2:#98989D; --t-3:#6E6E73;
+  --bg-1:#1C1834; --bg-2:#262143; --bg-3:#332D55; --bg-el:#241F40;
+  --t-1:#F3F1FA; --t-2:#A9A4C2; --t-3:#7C7799;
+  --site-bg:#191233;
   --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.16);
   --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.10);
   --accent:#7B5CFF; --accent-h:#8F75FF; --accent-soft:rgba(140,114,255,.18); --accent-text:#AE9BFF; --on-accent:#FFFFFF;
   --green:#ADFF61; --green-soft:rgba(173,255,97,.12);
   --orange:#FF9F0A; --orange-soft:rgba(255,159,10,.15);
   --sky:#64B5FF; --sky-soft:rgba(10,132,255,.18);
-  --side:rgba(32,32,36,.72); --bar:rgba(36,36,40,.80); --float:rgba(50,50,54,.82);
+  --side:rgba(36,30,66,.74); --bar:rgba(34,29,62,.82); --float:rgba(44,38,78,.86);
   --wall:#191233; --wall-ink:#F5F5F7; --press:#4A26D9;
   --pink-soft:rgba(246,162,216,.16); --pink-ink:#F6A2D8; --sky-soft2:rgba(185,217,255,.14); --sky-ink:#B9D9FF; --lime-soft2:rgba(173,255,97,.12); --lime-ink:#ADFF61;
   --sh-sm:0 0 0 .5px rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3);
@@ -61,15 +72,16 @@
   --sh-lg:0 0 0 .5px rgba(255,255,255,.10),0 2px 8px rgba(0,0,0,.3),0 8px 30px rgba(0,0,0,.45),0 24px 60px rgba(0,0,0,.3);
   color-scheme:dark;}}
 :root[data-theme="dark"]{
-  --bg-1:#1C1C1E; --bg-2:#2C2C2E; --bg-3:#3A3A3C; --bg-el:#2C2C2E;
-  --t-1:#F5F5F7; --t-2:#98989D; --t-3:#6E6E73;
+  --bg-1:#1C1834; --bg-2:#262143; --bg-3:#332D55; --bg-el:#241F40;
+  --t-1:#F3F1FA; --t-2:#A9A4C2; --t-3:#7C7799;
+  --site-bg:#191233;
   --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.16);
   --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.10);
   --accent:#7B5CFF; --accent-h:#8F75FF; --accent-soft:rgba(140,114,255,.18); --accent-text:#AE9BFF; --on-accent:#FFFFFF;
   --green:#ADFF61; --green-soft:rgba(173,255,97,.12);
   --orange:#FF9F0A; --orange-soft:rgba(255,159,10,.15);
   --sky:#64B5FF; --sky-soft:rgba(10,132,255,.18);
-  --side:rgba(32,32,36,.72); --bar:rgba(36,36,40,.80); --float:rgba(50,50,54,.82);
+  --side:rgba(36,30,66,.74); --bar:rgba(34,29,62,.82); --float:rgba(44,38,78,.86);
   --wall:#191233; --wall-ink:#F5F5F7; --press:#4A26D9;
   --pink-soft:rgba(246,162,216,.16); --pink-ink:#F6A2D8; --sky-soft2:rgba(185,217,255,.14); --sky-ink:#B9D9FF; --lime-soft2:rgba(173,255,97,.12); --lime-ink:#ADFF61;
   --sh-sm:0 0 0 .5px rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3);
@@ -455,6 +467,81 @@ body.is-offline .offline{display:inline-flex}
 body.linkonly .side,body.linkonly .seg,body.linkonly .search{display:none}
 body.linkonly .win{grid-template-columns:minmax(0,1fr);max-width:760px}
 body.linkonly .lo-logo{display:block}
+body.linkonly .tb-home{display:none!important}
+body.linkonly,body.linkonly .desktop{background:var(--bg-1)}
+
+/* v0.6: website, one side at a time, member profile, pickers */
+.brand{color:var(--t-1)}
+.tb-home{display:none;flex:none}.tb-home img{width:24px;height:22px;object-fit:contain;display:block}
+#site{display:none}
+body.on-site{overflow:auto;background:var(--site-bg)}
+body.on-site .desktop{display:none}
+body.on-site #site{display:block}
+.s-wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.s-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--site-bg) 86%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:.5px solid var(--border)}
+.s-nav-in{display:flex;align-items:center;gap:20px;height:60px}
+.s-nav .brand{padding:0;font-size:17px}
+.s-links{display:flex;gap:18px;margin-left:auto;font-weight:600}
+.s-links a{color:var(--t-2)}.s-links a:hover{color:var(--t-1)}
+.s-hero{margin-top:28px}
+.site .hero h1{font-size:clamp(30px,4.4vw,54px)}
+.site .hero .lede{font-size:16px;line-height:24px}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+a.try-c{display:flex;flex-direction:column;gap:8px;padding:20px;color:var(--t-1);transition:transform .15s var(--e-out),box-shadow .15s}
+.try-c:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.try-c .tag{align-self:flex-start}
+.try-c b{font-family:var(--f-display);font-size:18px;line-height:23px;letter-spacing:-.02em}
+.try-c .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-text)}
+.steps{list-style:none;padding:0;margin:0}
+.faq details{background:var(--bg-el);border-radius:12px;box-shadow:var(--sh-sm);padding:0 18px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:15px;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--accent-text)}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 0 16px;color:var(--t-2);font-size:14px;line-height:21px;max-width:75ch}
+.cta-end{margin:40px 0 0;padding:36px 28px;border-radius:16px;background:var(--night);color:#F8F8F5;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta-end h2{font-family:var(--f-display);font-size:clamp(22px,3vw,32px);line-height:1.15}
+.cta-end h2 span{color:var(--lime)}
+.s-foot{margin-top:28px;padding:20px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--t-3);font-size:12px}
+.s-foot .s-wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.s-foot img{width:16px;height:15px;vertical-align:-3px;margin-right:4px}
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 2px}
+.persona button{display:flex;align-items:center;gap:6px;padding:5px 6px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-weight:600;font-size:12.5px;min-width:0}
+.persona button .av{width:22px;height:22px;font-size:10px}
+.persona button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.persona button[aria-pressed="true"]{background:var(--bg-el);box-shadow:var(--sh-sm)}
+.token{height:26px;padding:0 6px 0 11px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:12.5px;box-shadow:0 2px 0 var(--press)}
+.token .tok-x{color:#fff;opacity:.85}.token .tok-x:hover{background:rgba(255,255,255,.2)}
+.tokens{padding:6px;border-radius:12px;min-height:40px;gap:6px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sug{height:28px;border-radius:999px;border:1px dashed var(--border-2);background:transparent;padding:0 11px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--t-2);transition:all .15s var(--e-out)}
+.sug:hover{background:var(--lime);border-color:var(--lime);color:var(--on-lime);transform:translateY(-1px)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills label{position:relative;cursor:pointer}
+.pills input,.pickc input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span,.pickc span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:var(--bg-2);box-shadow:inset 0 0 0 .5px var(--border-2);font-weight:600;font-size:12.5px;transition:all .15s var(--e-out)}
+.pills input:checked+span{background:var(--accent);color:#fff;box-shadow:0 2px 0 var(--press)}
+.pickc{display:flex;flex-wrap:wrap;gap:6px}
+.pickc label{position:relative;cursor:pointer}
+.pickc input:checked+span{background:var(--lime);color:var(--on-lime);box-shadow:0 2px 0 var(--lime-press)}
+.pickc input:checked+span::before{content:"✓";font-weight:800}
+.pills input:focus-visible+span,.pickc input:focus-visible+span{outline:3px solid var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.brief{max-width:900px}
+.netstrip{display:flex;align-items:center;gap:10px;max-width:900px;padding:10px 14px;margin-bottom:14px;border-radius:10px;background:var(--bg-2);color:var(--t-1);font-size:12.5px}
+.netstrip .ic{color:var(--accent-text)}.netstrip .go{margin-left:auto;font-weight:700;color:var(--accent-text)}
+.netstrip:hover{background:var(--bg-3)}
+.searches{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
+.schip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--bg-2);color:var(--t-1);font-weight:600;font-size:12.5px}
+.schip small{color:var(--t-2);font-weight:500}
+.schip.on{background:var(--accent);color:#fff}.schip.on small,.schip.on .ic{color:rgba(255,255,255,.85)}
+.schip.add{background:transparent;box-shadow:inset 0 0 0 1px var(--border-2);color:var(--t-2)}
+a.feed,.feed{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;color:var(--t-1)}
+.feed.new{box-shadow:0 0 0 1.5px var(--accent),var(--sh-sm)}
+a.feed:hover{transform:translateY(-1px);box-shadow:var(--sh-md)}
+.pickcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:0;cursor:pointer;color:var(--t-1);font:inherit}
+.pickcard:hover{box-shadow:var(--sh-md)}
+@media (max-width:760px){.s-nav .brand{display:flex}.try{grid-template-columns:minmax(0,1fr)}.s-links{display:none}.s-nav .btn{margin-left:auto}.tb-home{display:block}.persona{min-width:180px}.feed{grid-template-columns:auto minmax(0,1fr)}.feed .tag{display:none}.pickcard{grid-template-columns:auto minmax(0,1fr) auto}}
+@media (max-width:980px){.try{grid-template-columns:minmax(0,1fr)}}
 
 /* Installed PWA: no faux chrome, fill the window, use the title bar */
 @media (display-mode: standalone),(display-mode: window-controls-overlay),(display-mode: fullscreen){
@@ -511,6 +598,7 @@ body.linkonly .lo-logo{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
+<div id="site" class="site"></div>
 <div class="desktop">
   <div class="win" id="win">
     <aside class="side" aria-label="Sidebar">
@@ -518,14 +606,13 @@ body.linkonly .lo-logo{display:block}
       <nav class="side-scroll" id="side"></nav>
     </aside>
     <header class="bar" id="bar">
-      <img class="lo-logo" src="assets/logo-128.png" alt=""><div class="ttl"><b id="ttl">Overview</b><small id="sub">Starship</small></div>
+      <a class="tb-home" href="#home" aria-label="Starship website"><img src="assets/logo-128.png" alt=""></a><img class="lo-logo" src="assets/logo-128.png" alt=""><div class="ttl"><b id="ttl">Overview</b><small id="sub">Starship</small></div>
       <span class="offline" role="status">Offline · demo still works</span>
-      <nav class="seg" id="seg" aria-label="Switch role">
-        <a href="#brief" data-role="startup">Startup <kbd>1</kbd></a>
-        <a href="#connector" data-role="connector">Connector <kbd>2</kbd></a>
-        <a href="#student" data-role="student">Student <kbd>3</kbd></a>
+      <nav class="seg" id="seg" aria-label="Choose a side">
+        <a href="#dash" data-role="startup">Startup</a>
+        <a href="#mhome" data-role="member">Member</a>
       </nav>
-      <button class="search" id="openPal" aria-label="Search and commands (Command K)"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="search" id="openPal" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search</span></button>
     </header>
     <main class="content" id="content" tabindex="-1"></main>
   </div>
@@ -541,7 +628,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const first=n=>n.split(" ")[0];
 const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 const MOD=isMac?"⌘":"Ctrl";
-const K=k=>`<kbd>${k.replace("⌘",MOD+(isMac?"":"+"))}</kbd>`;
+const Kx=k=>`<kbd>${k.replace("⌘",MOD+(isMac?"":"+"))}</kbd>`;
+const K=()=>"";
 const fmt=n=>n.toLocaleString("en");
 const andJoin=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 
@@ -653,7 +741,7 @@ function tieEvid(t){
 const noteFor=(c,t)=>{const f=first(c.name);return t.work?`${f} is the person who made our team's content actually get posted on time. Creative, reliable, and great on camera.`:t.study&&t.study.kind==="school"?`I've known ${f} since school. Reliable, creative and great with people.`:`We studied together. ${f} is sharp, reliable and great at content.`;};
 const OPEN={luca:true,sofia:true};
 const cand=id=>CANDS.find(c=>c.id===id);
-const isOpen=c=>c.id==="marie"?S.student.open&&!S.student.deleted:!!OPEN[c.id];
+const isOpen=c=>c.id==="marie"?S.prof.marie.seeking&&!S.student.deleted:!!OPEN[c.id];
 const LIST=()=>CANDS.filter(c=>!(c.id==="marie"&&S.student.deleted));
 const tieOf=(c,w)=>c.ties.find(t=>t.who===w)||c.ties[0];
 const declinedPair=(c,w)=>S.declined.has(c.id+":"+w);
@@ -663,13 +751,23 @@ const viaId=c=>S.intro&&S.intro.cand===c.id&&!S.intro.declined?S.intro.via:pickO
 const connId=()=>S.intro?S.intro.via:"dennis";
 const nextTie=X=>{const c=cand(X.cand);return c.ties.find(t=>t.score>=WARM&&!X.tried.includes(t.who)&&!declinedPair(c,t.who));};
 /* "How do you know …?" answers */
-const HOW=[["managed","I managed or supervised them","Lobo sees this as a work reference"],["worked","We worked together","Lobo sees this as a work reference"],["uni","We studied together at university",""],["school","We went to school together",""],["project","We did a project together",""],["club","Same club or society",""],["friends","We're friends outside work and study",""],["know","I know them, but not their work",""]];
+const HOW=[["managed","I managed or supervised them",""],["worked","We worked together",""],["uni","We studied together at university",""],["school","We went to school together",""],["project","We did a project together",""],["club","Same club or society",""],["friends","We're friends outside work and study",""],["know","I know them, but not their work",""]];
 const HOW_SHORT={managed:"managed or supervised them",worked:"worked together",uni:"studied together at university",school:"went to school together",project:"did a project together",club:"same club or society",friends:"friends outside work and study",know:"knows them, but not their work"};
 const LONGS=["Under 1 year","1–3 years","3–5 years","5+ years"];
 const monthsBand=m=>m<12?LONGS[0]:m<36?LONGS[1]:m<60?LONGS[2]:LONGS[3];
 function preHow(t){const o={};if(t.work)o.worked=monthsBand(t.work.months);if(t.study)o[t.study.kind==="school"?"school":"uni"]=monthsBand(t.study.years*12);if(t.club)o.club="";return o;}
 const howLine=(X,target)=>X.how&&X.how.length?`How ${tname(X.via)} knows ${target}: ${X.how.map(h=>HOW_SHORT[h]+(X.howLong&&X.howLong[h]?` (${X.howLong[h]})`:"")).join(" · ")}`:"";
 const CH={whatsapp:"WhatsApp",email:"email",linkedin:"LinkedIn",copy:"copy and paste"};
+const SB=["The quality of their work","Reliable and on time","I'd work with them again","Learns fast","Great with people","Takes ownership","Creative ideas","Communicates clearly","Calm under pressure","Gets things done without a push"];
+const SUGS={
+  must:["Currently a student","German C1 or better","English C1 or better","16–20 h/week in Berlin","Based in Berlin","Can start in January"],
+  skills:["Social media","Content","Short video","Canva","Newsletter","Copywriting","Photography","CapCut","SEO","Community management"],
+  schools:["ESCP Berlin","HU Berlin","FU Berlin","TU Berlin","UdK Berlin","CODE University"],
+  companies:["Brightbox","Studio Nord","Kiez Coffee","Moodboard Studio"],
+  exp:["Content or social media roles","Food & D2C start-ups","Creative agencies","Student clubs","Freelance creator","Hospitality"],
+  pskills:["Social media","Content","Short video","Canva","Photography","Copywriting","Excel","Figma","Python","Sales","Events","Research"],
+  interests:["Social media","Content","Food","Start-ups","Design","Sustainability","Finance","Product"]};
+const FIELDS=[["Business and management",31],["Marketing and communication",22],["Computer science",17],["Design",9],["Engineering",8],["Other",13]];
 /* Connector (Dennis) and student (Marie) demo data. Companies here are fictional demo companies. */
 const HIST=[
   {n:"Jonas Keller",co:"Moodboard Studio",role:"Design intern",when:"Sep 2026",st:"Hired",tag:"ok",note:"“Jonas is brilliant, thank you!” · thank-you offered"},
@@ -700,10 +798,14 @@ const blankRole=()=>({title:"",must:[],skills:[],hours:"16–20 h/week",start:""
 /* ---------- State (memory only; a reload restarts the demo) ---------- */
 const S={searched:false,loading:false,selected:"marie",saved:new Set(),hintOff:false,
   role:blankRole(),filled:false,filling:false,ad:AD0,
+  mode:"startup",member:"conn", // member persona: "conn" = the colleague asked for the intro (Dennis), "marie" = the student
+  prof:{conn:{seeking:false,headline:"Marketing lead, linked network",bio:"Happy to introduce people I've worked with.",skills:["Marketing","Brand","Hiring"],hours:"16–20 h/week",from:"",interests:[]},
+        marie:{seeking:true,headline:"MiM student at ESCP Berlin · content creator",bio:"I make short videos and run a student club's Instagram.",skills:["Social media","Content","Short video","Canva"],hours:"16–20 h/week",from:"January 2027",interests:["Social media","Content","Food"]}},
+  searches:[{title:"Operations working student",when:"12 Nov 2026",n:5,demo:true}],savedSearch:false,
   pick:{},declined:new Set(), // pick: colleague the recruiter chose per student; declined: "student:colleague" pairs that said "not a fit"
   intro:null, // {cand, via, tried[], stage 1..5, declined, by, note, kind: vouch|intro, how[], howLong{}, channel, gate, snoozed, cv}
   con:{paused:false,digest:false,excluded:[],suggested:new Set(),hidden:new Set(),thanks:"keep",confirmUnlink:false,unlinked:false},
-  student:{open:true,hours:"16–20 h/week",interests:["Social media","Content","Food"],deleted:false,confirmDel:false,chat:[],typing:false,sel:"lobo"}};
+  student:{deleted:false,confirmDel:false,chat:[],typing:false,sel:"lobo"}};
 try{S.hintOff=localStorage.getItem("starship-hint")==="off";}catch(_){}
 function fillRole(){const r=S.role;["title","hours","start","city","desc"].forEach(k=>r[k]=ROLE0[k]);["must","skills","schools","companies","exp"].forEach(k=>{r[k]=[...new Set([...ROLE0[k],...r[k]])];});S.filled=true;}
 const newIntro=(id,w)=>({cand:id,via:w,tried:[w],stage:1,declined:false,by:null,note:"",kind:"vouch",how:[],howLong:{},channel:null,gate:null,snoozed:false});
@@ -712,7 +814,7 @@ const newIntro=(id,w)=>({cand:id,via:w,tried:[w],stage:1,declined:false,by:null,
 let LINK=null;try{const a=new URLSearchParams(location.search).get("as");if(a==="connector"||a==="student")LINK=a;}catch(_){}
 const LINK_VIA="dennis";
 if(LINK){
-  document.body.classList.add("linkonly");fillRole();S.searched=true;
+  document.body.classList.add("linkonly");fillRole();S.searched=true;S.mode="member";S.member=LINK==="student"?"marie":"conn";
   S.intro=newIntro("marie",LINK_VIA);
   if(LINK==="student")Object.assign(S.intro,{stage:3,note:noteFor(cand("marie"),tieOf(cand("marie"),LINK_VIA)),how:["worked","uni"],howLong:{worked:"1–3 years",uni:"3–5 years"},channel:"whatsapp",gate:"very"});
 }
@@ -722,33 +824,38 @@ function toast(m){const t=$("#toast");$("#toastTxt").textContent=m;t.classList.r
 
 /* ---------- Shell ---------- */
 const VIEWS={
-  home:{t:"Overview",s:"Starship",role:null,ic:"home"},
+  home:{t:"Starship",s:"Warm intros for student hiring",role:null,ic:"home"},
+  dash:{t:"Overview",s:"Lobo",role:"startup",ic:"home"},
   brief:{t:"Role brief",s:"Lobo · Marketing working student",role:"startup",ic:"doc"},
   matches:{t:"Matches",s:"Lobo · Marketing working student",role:"startup",ic:"stars"},
   intro:{t:"Intros",s:"Lobo",role:"startup",ic:"send"},
-  network:{t:"Networks",s:"Lobo",role:"startup",ic:"people"},
-  connector:{t:"Requests",s:"Dennis · Connector",role:"connector",ic:"tray"},
-  suggest:{t:"Open roles",s:"Dennis · Connector",role:"connector",ic:"briefcase"},
-  record:{t:"Track record",s:"Dennis · Connector",role:"connector",ic:"award"},
-  mynet:{t:"My network",s:"Dennis · Connector",role:"connector",ic:"link"},
-  student:{t:"My intros",s:"Marie · Student",role:"student",ic:"tray"},
-  avail:{t:"Availability",s:"Marie · Student · next step",role:"student",ic:"toggle"},
-  privacy:{t:"My data",s:"Marie · Student",role:"student",ic:"lock"},
+  network:{t:"Team network",s:"Lobo",role:"startup",ic:"people"},
+  mhome:{t:"Home",s:"Member",role:"member",ic:"home"},
+  connector:{t:"Requests",s:"Member",role:"member",ic:"tray"},
+  student:{t:"My intros",s:"Member",role:"member",ic:"send",who:"marie"},
+  record:{t:"Track record",s:"Member",role:"member",ic:"award"},
+  profile:{t:"Profile",s:"Member",role:"member",ic:"person"},
 };
+const LEGACY={suggest:"mhome",mynet:"profile",avail:"profile",privacy:"profile"};
+const pname=()=>S.member==="marie"?"Marie":tname(connId());
+const seeking=()=>!!S.prof[S.member].seeking;
+const reqCount=()=>{const X=S.intro;return S.member==="conn"&&X&&!X.declined&&X.stage<=2?1:0;};
 function sidebar(v){
-  const X=S.intro,pend=X&&!X.declined;
+  const X=S.intro;
   const dot=b=>b?'<span class="badge dot">'+b+'</span>':"";
-  const openRoles=OPEN_ROLES.filter(r=>!S.con.hidden.has(r.id)&&!S.con.suggested.has(r.id)).length;
   const n=(h,l,b="")=>`<a class="nav ${v===h?"on":""}" href="#${h}" ${v===h?'aria-current="page"':""}>${I(VIEWS[h].ic)}<span class="lbl">${l||VIEWS[h].t}</span>${b}</a>`;
-  return `<div class="brand">${LOGO}Starship</div>
-    <div class="grp">${n("home")}</div>
+  const brand=`<a class="brand" href="#home">${LOGO}Starship</a>`;
+  if(S.mode==="startup")return `${brand}
     <div class="grp"><div class="grp-h">Startup · Lobo</div>
-      ${n("brief")}${n("matches","",S.searched?`<span class="badge">${LIST().length}</span>`:"")}${n("intro","",X?`<span class="badge">1</span>`:"")}${n("network","Team networks",`<span class="badge">8</span>`)}</div>
-    <div class="grp"><div class="grp-h">Connector · ${esc(tname(connId()))}</div>
-      ${n("connector","",dot(pend&&X.stage<=2?1:0))}${n("suggest","",S.con.unlinked?"":`<span class="badge">${openRoles}</span>`)}${n("record")}${n("mynet")}</div>
-    <div class="grp"><div class="grp-h">Student · Marie</div>
-      ${n("student","",dot(pend&&X.stage===3&&X.cand==="marie"&&!S.student.deleted?1:0))}${n("avail","",'<span class="badge">Next step</span>')}${n("privacy")}</div>
+      ${n("dash")}${n("brief")}${n("matches","",S.searched?`<span class="badge">${LIST().length}</span>`:"")}${n("intro","",X?`<span class="badge">1</span>`:"")}${n("network","",`<span class="badge">8</span>`)}</div>
     <div class="plan"><b>Free until your first hire</b>Then Startup plan, €49 a month billed annually.</div>`;
+  const marieNew=X&&!X.declined&&X.cand==="marie"&&X.stage===3&&!S.student.deleted?1:0;
+  return `${brand}
+    <div class="grp"><div class="grp-h">Viewing as</div>
+      <div class="persona" role="group" aria-label="Viewing as">${[["conn",tname(connId())],["marie","Marie"]].map(([k,l])=>`<button type="button" data-persona="${k}" aria-pressed="${S.member===k}">${av(l,k==="marie"?"ok":"acc")}<span>${esc(l)}</span></button>`).join("")}</div></div>
+    <div class="grp"><div class="grp-h">Member · ${esc(pname())}</div>
+      ${n("mhome","",dot(S.member==="conn"?reqCount():marieNew))}${n("connector","",dot(reqCount()))}${S.member==="marie"&&seeking()?n("student","",dot(marieNew)):""}${n("record")}${n("profile")}</div>
+    <div class="plan"><b>${seeking()?"Looking for a job":"Connector only"}</b>${seeking()?"You get intros and can introduce others.":"Turn on job search in your profile to get intros too."}</div>`;
 }
 const crumb=t=>`<p class="crumb">starship / roles / lobo / <b>${t}</b></p>`;
 function path(c,t){
@@ -763,40 +870,60 @@ function path(c,t){
 const empty=(h,p,btn)=>`<div class="empty">${LOGO}<h3>${h}</h3><p>${p}</p>${btn||""}</div>`;
 
 /* ---------- Views ---------- */
-function vHome(){
-  return `<section class="hero">
-    <svg class="spark a" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg><svg class="spark b" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg><svg class="spark c" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg>
+const FAQ=[
+  ["What is Starship?","Starship helps start-ups hire interns and working students through people they already know. It scans the LinkedIn networks your team links, finds the students in them, ranks them for your role and shows which colleague knows each student best. That colleague makes a personal intro."],
+  ["How does Starship find students?","Colleagues, alumni and friends upload their LinkedIn connections export. Starship merges duplicates, keeps students and recent grads, filters them by your must-haves and ranks them by fit. Only public profile fields are used."],
+  ["What is the closeness score?","It shows how well a colleague knows a student, from 0 to 100. It counts time spent together: months worked together, years studied together, shared clubs, how long they've been connected and whether they live in the same city. Only colleagues with 40 or more are asked for an intro."],
+  ["Do students have to sign up?","No. A student hears about Starship from someone they know, through a personal message with a link. They can say yes and share a CV without an account. A member profile is optional, for students who want to get more intros or introduce friends."],
+  ["Does Starship send messages for me?","Never. The colleague sends the intro themselves on WhatsApp, by email or on LinkedIn. Starship only prepares the text, which they can edit."],
+  ["What does it cost?","Students and connectors use Starship for free. Start-ups pay nothing until their first hire, then €49 a month (Startup) or €149 a month (Scale-up), billed annually."],
+  ["What about GDPR?","We propose minimal data, an Art. 14 notice in the first message, CVs only after a yes and deletion of non-matches after 30 days. A legal review is planned; compliance is not confirmed yet."],
+  ["Is this live?","This is a clickable MVP for ESCP Berlin Demo Day on 4 December 2026. All students shown are fictional test profiles."]];
+const STAR_SVG=(cls,st)=>`<svg class="spark ${cls}" ${st?`style="${st}"`:""} viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_D}"/></svg>`;
+function vSite(){
+  return `<header class="s-nav"><div class="s-wrap s-nav-in"><a class="brand" href="#home">${LOGO}Starship</a>
+    <nav class="s-links" aria-label="Website"><a href="#how" data-jump="how">How it works</a><a href="#pricing" data-jump="pricing">Pricing</a><a href="#faq" data-jump="faq">FAQ</a></nav>
+    <a class="btn" href="#brief">Start hiring</a></div></header>
+  <main class="s-wrap">
+  <section class="hero s-hero" aria-labelledby="h-hero">
+    ${STAR_SVG("a")}${STAR_SVG("b")}${STAR_SVG("c")}
     <div><span class="tag" style="background:#ADFF61;color:#0A0A0F">Warm intros for student hiring</span>
-      <h1>Your next star hire is <span>closer than you think.</span></h1>
+      <h1 id="h-hero">Your next star hire is <span>closer than you think.</span></h1>
       <p class="tagline">Great hires are already in your <span>orbit</span>.</p>
-      <p class="lede">One Berlin scale-up told us a student role gets 100–120 applications a week, and a CV can't show who will actually fit. Starship scans your team's networks and finds the students someone on your side already knows.</p>
-      <div class="row"><a class="btn lime lg" href="#brief" data-primary>Hire for Lobo, live ${K("⌘↩")}</a><button class="btn sec lg" data-act="palette">Jump anywhere ${K("⌘K")}</button></div></div>
+      <p class="lede">Starship finds the students your team already knows. The colleague who knows them best makes the intro.</p>
+      <div class="row"><a class="btn lime lg" href="#brief">Start hiring</a><a class="btn sec lg" href="#how" data-jump="how">How it works</a></div></div>
     <div class="hero-list"><p class="crumb">starship / roles / lobo / <b>marketing working student</b></p>
       ${CANDS.slice(0,3).map(c=>`<div class="mini">${av(c.name)}<div style="min-width:0"><b>${esc(c.name)}</b><small>closest: ${esc(tname(c.ties[0].who))} · ${c.ties[0].score}</small></div><span class="fit">${c.fit}</span></div>`).join("")}
       <small style="color:#8A8A9C;padding:2px 4px">Test profiles for the demo</small></div>
   </section>
 
-  <div class="g3" style="margin-top:16px">
+  <section class="try" aria-label="Try the demo">
+    <a class="card try-c" href="#brief"><span class="tag acc">For start-ups</span><b>Start hiring for your start-up</b><span class="t2">Paste a job ad and see the students your team can introduce.</span><span class="go">Try it ${I("send")}</span></a>
+    <a class="card try-c" href="#mhome" data-persona-go="conn"><span class="tag sky">For connectors</span><b>See if I know someone great</b><span class="t2">Link your network and help friends get hired, in 30 seconds.</span><span class="go">Try it ${I("send")}</span></a>
+    <a class="card try-c" href="#mhome" data-persona-go="marie"><span class="tag ok">For students</span><b>Find a job through people you know</b><span class="t2">Get intros from friends and always get an answer.</span><span class="go">Try it ${I("send")}</span></a>
+  </section>
+
+  <section aria-label="Research"><div class="g3" style="margin-top:28px">
     <div class="card stat" style="background:var(--lime-soft2);box-shadow:none"><b style="color:var(--lime-ink)">13×</b><span>more interviews for referred candidates</span><small>40% vs 3% of cold applicants · Ashby Talent Trends</small></div>
     <div class="card stat" style="background:var(--pink-soft);box-shadow:none"><b style="color:var(--pink-ink)">10–30%</b><span>fewer referred hires quit</span><small>Burks et al., QJE 2015</small></div>
     <div class="card stat" style="background:var(--sky-soft2);box-shadow:none"><b style="color:var(--sky-ink)">Wide net, close intro</b><span>your team's wider network finds the students; the closest colleague makes the intro</span><small>Weak-tie research: Science 2022 · 20M LinkedIn users</small></div>
-  </div>
+  </div></section>
 
-  <div class="sec-h"><h2>Five steps from hiring brief to warm intro</h2><p>Example: Lobo hiring a marketing working student through 8 connected networks.</p></div>
-  <div class="g5">
-    ${[["Brief","Paste the job ad. Must-haves become filters, skills earn points."],["Scan","Colleagues, alumni and friends link their LinkedIn. Starship merges duplicates and finds the students."],["Rank","Students one colleague away, ranked by fit, each with the colleague who knows them best."],["Approve","That colleague says how well they know the student, or passes it to someone closer."],["Send","The colleague sends the intro on WhatsApp, email or LinkedIn. The student shares a CV only after a yes."]].map(([h,p],i)=>`<div class="card step"><span class="n">${i+1}</span><h3>${h}</h3><p>${p}</p></div>`).join("")}
-  </div>
-  <div class="g4 funnel" style="margin-top:12px">${[[fmt(MERGED),"contacts, duplicates merged"],[fmt(STUDENTS),"students and recent grads"],[fmt(MUST),"match the must-haves"],["6","shortlisted"]].map(([b,s])=>`<div class="well"><b>${b}</b><span>${s}</span></div>`).join("")}</div>
-  <p class="note">From 8 networks with ${fmt(TOTAL)} contacts. Illustrative until our class scan.</p>
+  <section id="how" aria-labelledby="h-how"><div class="sec-h"><h2 id="h-how">From job ad to warm intro in five steps</h2><p>Example: Lobo hiring a marketing working student through 8 connected networks.</p></div>
+  <ol class="g5 steps">
+    ${[["Brief","Paste the job ad. Must-haves become filters, skills earn points."],["Scan","Colleagues, alumni and friends link their LinkedIn. Starship merges duplicates and finds the students."],["Rank","Students one colleague away, ranked by fit, each with the colleague who knows them best."],["Approve","That colleague says how well they know the student, or passes it to someone closer."],["Send","The colleague sends the intro on WhatsApp, email or LinkedIn. The student shares a CV only after a yes."]].map(([h,p],i)=>`<li class="card step"><span class="n">${i+1}</span><h3>${h}</h3><p>${p}</p></li>`).join("")}
+  </ol>
+  <div class="g4 funnel" style="margin-top:12px">${[[fmt(MERGED),"contacts, duplicates merged"],[fmt(STUDENTS),"students and recent grads"],[fmt(MUST),"match the must-haves"],["6","shortlisted"]].map(([b,t])=>`<div class="well"><b>${b}</b><span>${t}</span></div>`).join("")}</div>
+  <p class="note">From 8 networks with ${fmt(TOTAL)} contacts. Illustrative until our class scan.</p></section>
 
-  <div class="sec-h"><h2>One warm intro solves a problem for all three sides</h2><p>Open any side to try it. The three views share one live demo.</p></div>
+  <section aria-labelledby="h-sides"><div class="sec-h"><h2 id="h-sides">One warm intro helps everyone involved</h2></div>
   <div class="g3 side3">
-    <a class="card" href="#brief"><span class="tag acc">Founder · pays</span><p class="pain">“200 CVs. No idea who actually fits.”</p><p class="gain">A shortlist your own network can vouch for</p><p class="t2" style="margin-top:8px">Brief · Matches · Intros · Team networks</p></a>
-    <a class="card" href="#connector"><span class="tag sky">Connector · free</span><p class="pain">“I know someone great. Nobody asks.”</p><p class="gain">Vouch in 30 seconds, send it on WhatsApp</p><p class="t2" style="margin-top:8px">Requests · Open roles · Track record · My network</p></a>
-    <a class="card" href="#student"><span class="tag ok">Student · free</span><p class="pain">“50 applications. Zero replies.”</p><p class="gain">Warm intros and an answer every time</p><p class="t2" style="margin-top:8px">My intros · My data</p></a>
-  </div>
+    <div class="card"><span class="tag acc">Start-up · pays</span><p class="pain">“200 CVs. No idea who actually fits.”</p><p class="gain">A shortlist your own network can vouch for</p></div>
+    <div class="card"><span class="tag sky">Connector · free</span><p class="pain">“I know someone great. Nobody asks.”</p><p class="gain">Vouch in 30 seconds, send it on WhatsApp</p></div>
+    <div class="card"><span class="tag ok">Student · free</span><p class="pain">“50 applications. Zero replies.”</p><p class="gain">Warm intros and an answer every time</p></div>
+  </div></section>
 
-  <div class="sec-h"><h2>Free until it works. Then less than one job ad.</h2></div>
+  <section id="pricing" aria-labelledby="h-price"><div class="sec-h"><h2 id="h-price">Free until it works. Then less than one job ad.</h2></div>
   <div class="g3">
     <div class="card tier"><span class="eyebrow">Free</span><div class="pr">€0</div><p class="t2">until your first hire</p><ul><li>Full search and ranking</li><li>All connector intros</li></ul></div>
     <div class="card tier pick"><span class="eyebrow">Startup</span><div class="pr">€49<small> / month</small></div><p class="t2">billed annually</p><ul><li>Teams up to 50</li><li>Unlimited roles</li><li>Pays for itself after one hire</li></ul></div>
@@ -805,47 +932,70 @@ function vHome(){
   <div class="card" style="margin-top:12px"><span class="eyebrow">Cost per student hire</span>
     <div class="bars" role="img" aria-label="Cost per student hire: agency 4,240 euros, do it yourself 2,099 euros, competitors 450 euros, Starship Startup 196 euros" style="margin-top:8px">
     ${[["Agency, working student",4240],["Do it yourself (ads + founder time)",2099],["Competitors, per hire",450],["Starship Startup",196,1]].map(([l,v,us])=>`<div class="bar-row"><span>${l}</span><div class="track"><div class="fill ${us?"us":""}" style="width:${Math.max(v/4240*100,3)}%"></div></div><span class="mono" style="text-align:right">€${v.toLocaleString("en")}</span></div>`).join("")}</div>
-    <p class="note">Per-hire figures from Starship_Financial_Plan.xlsx, section 1. Startup plan assumes 3 hires a year.</p></div>
+    <p class="note">Per-hire figures from our financial plan. Startup plan assumes 3 hires a year.</p></div></section>
 
-  <div class="sec-h"><h2>Proposed GDPR safeguards</h2><p>Legal review planned; compliance not yet confirmed.</p></div>
-  <div class="g3">${[["Minimal data","Public profile fields only, never message content."],["Told at first contact","Students hear about it in the first message (Art. 14 GDPR) and can opt out."],["CV only after a yes","Contact details and CV are shared only when the student agrees."],["Short retention","Non-matches deleted after 30 days."],["No automation","No scraping, no automated DMs, no sending from colleagues' accounts."],["Reviewed","DPIA plus review by the university legal clinic (planned)."]].map(([b,p])=>`<div class="well"><b style="display:block;margin-bottom:2px">${b}</b><span class="t2">${p}</span></div>`).join("")}</div>
-  <div class="foot"><span>Starship · ESCP Berlin Demo Day, 4 Dec 2026</span><span>Concept mockup v0.5 · candidates are test profiles</span></div>`;
+  <section aria-labelledby="h-gdpr"><div class="sec-h"><h2 id="h-gdpr">Proposed GDPR safeguards</h2><p>Legal review planned; compliance not yet confirmed.</p></div>
+  <div class="g3">${[["Minimal data","Public profile fields only, never message content."],["Told at first contact","Students hear about it in the first message (Art. 14 GDPR) and can opt out."],["CV only after a yes","Contact details and CV are shared only when the student agrees."],["Short retention","Non-matches deleted after 30 days."],["No automation","No scraping, no automated DMs, no sending from colleagues' accounts."],["Reviewed","DPIA plus review by the university legal clinic (planned)."]].map(([b,p])=>`<div class="well"><b style="display:block;margin-bottom:2px">${b}</b><span class="t2">${p}</span></div>`).join("")}</div></section>
+
+  <section id="faq" class="faq" aria-labelledby="h-faq"><div class="sec-h"><h2 id="h-faq">Frequently asked questions</h2></div>
+    ${FAQ.map(([q,a],i)=>`<details ${i===0?"open":""}><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>
+
+  <section class="cta-end"><h2>Great hires are already in your <span>orbit</span>.</h2><a class="btn lime lg" href="#brief">Start hiring</a></section>
+  </main>
+  <footer class="s-foot"><div class="s-wrap"><span>${LOGO} Starship · ESCP Berlin Demo Day, 4 Dec 2026</span><span>Clickable MVP v0.6 · all students are test profiles</span></div></footer>`;
 }
 
-/* Chip editor: type, press Enter to add, × to remove */
-function tokEd(key,label,cls=""){
-  return `<div class="field ${cls}"><span class="lbl" id="l-${key}">${label}</span><div class="tokens">${S.role[key].map((s,i)=>`<span class="token">${esc(s)}<button type="button" class="tok-x" data-tok="${key}" data-i="${i}" aria-label="Remove ${esc(s)}">${I("x")}</button></span>`).join("")}<input class="tok-in" data-tokin="${key}" placeholder="+ Add" aria-labelledby="l-${key}" autocomplete="off" enterkeyhint="done"></div></div>`;
+function vDash(){
+  const X=S.intro,hires=X&&X.stage===5?1:0,active=X&&!X.declined&&X.stage<5?1:0;
+  const fn=X?first(cand(X.cand).name):"";
+  const status=!S.filled&&!S.searched?["Brief not written yet","Paste the job ad to start.",`<a class="btn" href="#brief" data-primary>Write the brief</a>`]
+    :!S.searched?["Brief ready","Scan the networks to find students.",`<a class="btn" href="#brief" data-primary>Scan networks</a>`]
+    :!X||X.declined?["6 students ranked","Request an intro through the colleague who knows them best.",`<a class="btn" href="#matches" data-primary>See matches</a>`]
+    :X.stage===5?[`${cand(X.cand).name} hired`,"Your first hire through Starship.",`<a class="btn sec" href="#intro">See invoice</a>`]
+    :[`Intro for ${fn} · ${["","waiting for "+tname(X.via),"approved, being sent","sent, waiting for "+fn,"CV received"][X.stage]}`,`Through ${tname(X.via)}.`,`<a class="btn" href="#intro" data-primary>Open intro</a>`];
+  return `<div class="head"><div><span class="eyebrow">Startup · Lobo</span><h1>Hiring at Lobo</h1><p>Where your hiring stands, and who in your network is worth a look.</p></div><a class="btn" href="#brief">${I("doc")} New role brief</a></div>
+  <div class="tiles"><div class="tile"><b>1</b><span>open role</span></div><div class="tile"><b>${active}</b><span>intros in progress</span></div><div class="tile"><b>${hires}</b><span>hires</span></div><div class="tile"><b>8</b><span>networks linked</span></div></div>
+  <div class="two">
+    <div class="card"><span class="eyebrow">Your hiring</span>
+      <div class="lrow" style="padding-top:4px">${coAv()}<div style="min-width:0"><b>${esc(S.role.title||ROLE0.title)}</b><div class="t2">${esc(status[0])} · ${esc(status[1])}</div></div>${status[2]}</div>
+      <span class="eyebrow" style="margin-top:14px">Past searches</span>
+      ${S.searches.map(x=>`<div class="lrow">${I("search","lg")}<div style="min-width:0"><b>${esc(x.title)}</b><div class="t2">${esc(x.when)} · ${x.n} matches${x.demo?" · example":""}</div></div>${x.demo?'<span class="tag">Closed</span>':'<a class="btn sec" href="#matches">Open</a>'}</div>`).join("")}</div>
+    <div class="card"><span class="eyebrow">Top fields in your network</span><p class="t2" style="margin-bottom:10px">What the ${fmt(STUDENTS)} students in your linked networks study. Illustrative until our class scan.</p>
+      <div class="bars">${FIELDS.map(([l,v])=>`<div class="bar-row" style="grid-template-columns:minmax(0,1fr) 90px 40px"><span>${l}</span><div class="track"><div class="fill us" style="width:${v/31*100}%"></div></div><span class="mono" style="text-align:right">${v}%</span></div>`).join("")}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><span class="eyebrow" style="margin:0">Top students in your network to explore</span>${S.searched?`<a class="btn sec" href="#matches">See all matches</a>`:`<a class="btn sec" href="#brief">Rank them for a role</a>`}</div>
+    <div class="g3" style="margin-top:10px">${CANDS.slice(0,3).map(c=>`<button class="card pickcard" data-explore="${c.id}">${av(c.name,"ok")}<div style="min-width:0;text-align:left"><b>${esc(c.name)} <span class="test">Test</span></b><div class="t2">${esc(c.study)}</div><div class="t2">closest: ${esc(tname(c.ties[0].who))} · ${c.ties[0].score}</div></div><span class="score"><b>${c.fit}</b><small>fit</small></span></button>`).join("")}</div></div>`;
 }
+
+/* Chip editor: pick a suggestion, or type and press Enter; × removes */
+const arrOf=spec=>{const [st,k]=spec.split(":");return st==="role"?S.role[k]:S.prof[S.member][k];};
+function tokEd(spec,label,cls="",sugKey){
+  const arr=arrOf(spec),id=spec.replace(":","-"),sug=(SUGS[sugKey||spec.split(":")[1]]||[]).filter(x=>!arr.includes(x));
+  return `<div class="field ${cls}"><span class="lbl" id="l-${id}">${label}</span><div class="tokens">${arr.map((v,i)=>`<span class="token">${esc(v)}<button type="button" class="tok-x" data-tok="${spec}" data-i="${i}" aria-label="Remove ${esc(v)}">${I("x")}</button></span>`).join("")}<input class="tok-in" data-tokin="${spec}" placeholder="Type and press Enter" aria-labelledby="l-${id}" autocomplete="off" enterkeyhint="done"></div>
+    ${sug.length?`<div class="sugs" aria-label="Suggestions for ${esc(label)}">${sug.map(x=>`<button type="button" class="sug" data-sug="${spec}" data-v="${esc(x)}">+ ${esc(x)}</button>`).join("")}</div>`:""}</div>`;
+}
+const pills=(name,opts,val)=>`<div class="pills" role="radiogroup">${opts.map(o=>`<label><input type="radio" name="${name}" value="${esc(o)}" ${o===val?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
 function vBrief(){
   const r=S.role,f=S.filled;
   return `${crumb("marketing working student")}
-  <div class="head"><div><span class="eyebrow">Step 1 · Brief</span><h1>Let's hire for Lobo. Right here. Right now.</h1><p>Paste the job ad. Must-haves become filters, skills earn points, and Starship matches it against everyone the connected networks already know.</p></div></div>
-  ${S.hintOff?"":`<div class="hint">${I("bulb")}<span>Tip: press ${K("⌘↩")} to fill from the ad, then again to scan. ${K("⌘K")} jumps anywhere, ${K("?")} shows all shortcuts.</span><button class="btn plain x" data-act="hintoff" aria-label="Hide tip">${I("x")}</button></div>`}
-  <div class="split">
-    <form class="card" id="briefForm" novalidate>
-      <div class="field"><label for="f-ad">Paste the job ad</label><textarea id="f-ad" rows="5">${esc(S.ad)}</textarea></div>
-      <div class="row" style="margin:10px 0 18px"><button class="btn ${f?"sec":""}" type="button" data-act="fill" ${f?"":"data-primary"} ${S.filling?"disabled":""}>${S.filling?"Reading the ad…":`${I("stars")} Fill from the ad${f?"":" "+K("⌘↩")}`}</button><span class="t2" style="font-size:12px">${f?"Filled from the ad. Edit anything below.":"Starship turns the ad into fields you can edit."}</span></div>
-      <div class="form">
+  <div class="head"><div><span class="eyebrow">Step 1 · Brief</span><h1>Let's hire for Lobo.</h1><p>Paste the job ad. Must-haves become filters, skills earn points.</p></div></div>
+  <a class="netstrip" href="#network">${I("people")}<span><b>8 networks</b> · ${fmt(MERGED)} contacts · ${fmt(STUDENTS)} students</span><span class="go">Manage networks</span></a>
+  <form class="card brief" id="briefForm" novalidate>
+    <div class="field"><label for="f-ad">Paste the job ad</label><textarea id="f-ad" rows="5">${esc(S.ad)}</textarea></div>
+    <div class="row" style="margin:10px 0 20px"><button class="btn ${f?"sec":""}" type="button" data-act="fill" ${f?"":"data-primary"} ${S.filling?"disabled":""}>${S.filling?"Reading the ad…":`${I("stars")} Fill from the ad`}</button><span class="t2" style="font-size:12px">${f?"Filled from the ad. Add or remove anything below.":"Starship turns the ad into fields you can edit."}</span></div>
+    <div class="form">
       <div class="field full"><label for="f-title">Role</label><input id="f-title" value="${esc(r.title)}" placeholder="e.g. Marketing working student" autocomplete="off"></div>
-      ${tokEd("must","Must-haves · filters, every student must meet them","full")}
-      ${tokEd("skills","Skills · earn points","full")}
-      <div class="field"><label for="f-hours">Hours</label><select id="f-hours">${["8–12 h/week","16–20 h/week","Full-time internship"].map(o=>`<option ${o===r.hours?"selected":""}>${o}</option>`).join("")}</select></div>
+      ${tokEd("role:must","Must-haves · every student must meet them","full")}
+      ${tokEd("role:skills","Skills · earn points","full")}
+      <div class="field full"><span class="lbl">Hours</span>${pills("f-hours",["8–12 h/week","16–20 h/week","Full-time internship"],r.hours)}</div>
       <div class="field"><label for="f-start">Start</label><input id="f-start" value="${esc(r.start)}" placeholder="e.g. January 2027"></div>
+      <div class="field"><label for="f-city">City</label><input id="f-city" value="${esc(r.city)}"></div>
       <div class="field full"><label for="f-desc">What they'll do</label><textarea id="f-desc" placeholder="What the student will work on">${esc(r.desc)}</textarea></div>
-      ${tokEd("schools","Target schools")}
-      ${tokEd("companies","Target companies")}
-      ${tokEd("exp","Target experience","full")}
+      ${tokEd("role:schools","Target schools","full")}
+      ${tokEd("role:companies","Target companies","full")}
+      ${tokEd("role:exp","Target experience","full")}
     </div>
-    <div class="row" style="margin-top:18px"><button class="btn lg" type="submit" ${f?"data-primary":""} id="go">${I("search")} Scan networks ${f?K("⌘↩"):""}</button><span class="t2" style="font-size:12px">Free until your first hire</span></div></form>
-    <div class="card"><span class="eyebrow">Networks connected</span>
-      <p style="margin:4px 0 8px">8 networks: ${TEAM.map(t=>t.name).join(", ")}</p>
-      <div class="kv"><span>LinkedIn contacts</span><b class="mono">${fmt(TOTAL)}</b></div>
-      <div class="kv"><span>After merging duplicates</span><b class="mono">${fmt(MERGED)}</b></div>
-      <div class="kv"><span>Students and recent grads</span><b class="mono">${fmt(STUDENTS)}</b></div>
-      <p style="margin-top:8px">${ILLU}</p>
-      <p class="note">Only public profile fields are used. Nobody is contacted until a connector approves and sends the intro.</p>
-      <a class="btn sec" href="#network" style="margin-top:10px">${I("link")} Manage networks</a></div>
-  </div>`;
+    <div class="row" style="margin-top:20px"><button class="btn lg" type="submit" ${f?"data-primary":""} id="go">${I("search")} Find matches</button><span class="t2" style="font-size:12px">Free until your first hire</span></div></form>`;
 }
 
 function vMatches(){
@@ -863,7 +1013,8 @@ function vMatches(){
   const ties=c.ties.map((x,i)=>{const can=canAsk(c,x.who),dec=declinedPair(c,x.who);
     return `<label class="tie ${can?"":"off"}"><input type="radio" name="tie" value="${x.who}" ${x.who===w?"checked":""} ${can&&!mine?"":"disabled"}>${av(tname(x.who),"acc")}<div style="min-width:0"><div class="tie-h"><b>${esc(tname(x.who))}</b>${i===0&&can?`<span class="tag ok">${STAR} Closest</span>`:""}<span class="bar10" aria-hidden="true">${Array.from({length:10},(_,j)=>`<i class="${j<Math.round(x.score/10)?"on":""}"></i>`).join("")}</span><b class="mono" aria-label="Closeness ${x.score} of 100">${x.score}</b></div>${dec?`<small class="t2">Passed on ${esc(fn)} earlier</small>`:x.score<WARM?`<small class="t2">Weak tie, not suggested</small>`:""}<div class="chips">${x.reasons.map(r=>`<span class="tag">${esc(r)}</span>`).join("")}</div></div></label>`;}).join("");
   return `${crumb("marketing working student")}
-  <div class="head"><div><span class="eyebrow">Step 3 · Rank</span><h1>${LIST().length} students one colleague away</h1><p>${fmt(MERGED)} contacts → ${fmt(STUDENTS)} students → ${fmt(MUST)} match the must-haves → 6 shortlisted, ranked by fit, each with the colleague who knows them best. Use ${K("↑")} ${K("↓")} to browse.</p></div>${ILLU}</div>
+  <div class="head"><div><span class="eyebrow">Step 3 · Rank</span><h1>${LIST().length} students one colleague away</h1><p>${fmt(MERGED)} contacts → ${fmt(STUDENTS)} students → ${fmt(MUST)} match the must-haves → 6 shortlisted, ranked by fit, each with the colleague who knows them best.</p></div><div class="row">${ILLU}<button class="btn sec" data-act="saveSearch">${I("bookmark")} ${S.savedSearch?"Search saved":"Save search"}</button></div></div>
+  <div class="searches">${[{title:S.role.title||ROLE0.title,when:"Today",n:6,on:1}].concat(S.searches.filter(x=>x.demo)).map(x=>`<a class="schip ${x.on?"on":""}" href="#${x.on?"matches":"dash"}">${I("search")}<span>${esc(x.title)}</span><small>${esc(x.when)} · ${x.n}</small></a>`).join("")}<a class="schip add" href="#brief">${I("doc")}<span>New search</span></a></div>
   <div class="mail">
     <div class="list" role="listbox" aria-label="Ranked students">${LIST().map(row).join("")}</div>
     <article class="card detail" aria-live="polite">
@@ -893,28 +1044,38 @@ function tracker(stage,X){
 }
 const kindTag=X=>X.kind==="vouch"?`<p style="margin-top:8px"><span class="tag ok">${I("award")} ${(X.how||[]).some(h=>h==="managed"||h==="worked")?"Vouched · counts as a work reference":"Vouched"}</span></p>`:`<p style="margin-top:8px"><span class="tag sky">Intro only · not a work reference</span></p>`;
 const howP=(X,target)=>{const l=howLine(X,target);return l?`<p class="t2" style="margin-top:6px">${esc(l)}</p>`:"";};
+function introList(){
+  const X=S.intro,saved=[...S.saved].filter(id=>!X||X.cand!==id).map(cand).filter(Boolean);
+  if(!X&&!saved.length)return "";
+  const st=X?(X.declined?(X.by==="nowarm"?"No warm path":X.by==="student"?"Said no":"Passed"):["","Waiting for "+tname(X.via),"Approved","Intro sent","CV received","Hired"][X.stage]):"";
+  return `<div class="card" style="margin-bottom:16px"><span class="eyebrow">All intros and saved students</span>
+    ${X?`<div class="lrow">${av(cand(X.cand).name,"ok")}<div style="min-width:0"><b>${esc(cand(X.cand).name)}</b> <span class="test">Test</span><div class="t2">via ${esc(tname(X.via))}${X.channel?" · "+CH[X.channel]:""}</div></div><span class="tag ${X.stage===5?"ok":X.declined?"":"acc"}">${esc(st)}</span></div>`:""}
+    ${saved.map(c=>`<div class="lrow">${av(c.name,"ok")}<div style="min-width:0"><b>${esc(c.name)}</b> <span class="test">Test</span><div class="t2">Saved · closest: ${esc(tname(c.ties[0].who))} · ${c.ties[0].score}</div></div><button class="btn sec" data-explore="${c.id}">View</button></div>`).join("")}</div>`;
+}
+const standP=X=>X.stand&&X.stand.length&&X.kind==="vouch"?`<div class="chips" style="margin-top:8px">${X.stand.map(x=>`<span class="tag ok">${I("check")} ${esc(x)}</span>`).join("")}</div>`:"";
 function vIntro(){
-  if(!S.intro) return empty("No intros yet","Pick a student from your ranked matches and request an intro through the colleague who knows them best.",`<a class="btn" href="#matches" data-primary>See matches ${K("⌘↩")}</a>`);
+  if(!S.intro) return `${introList()}${empty("No intros yet","Pick a student from your ranked matches and request an intro through the colleague who knows them best.",`<a class="btn" href="#matches" data-primary>See matches</a>`)}`;
   const X=S.intro,c=cand(X.cand),conn=tname(X.via),fn=first(c.name);let main="",stage=X.stage;
+  const asConn=`data-persona-go="conn"`,asMarie=`data-persona-go="marie"`;
   if(X.declined){stage=X.by==="student"?3:1;
     const msg=X.by==="nowarm"?`<b>No warm path left.</b> Nobody else on the team knows ${esc(fn)} well enough for a warm intro. No reason is shared.`
       :`<b>${X.by==="student"&&S.student.deleted?`${esc(fn)} asked Starship to delete their data.`:X.by==="student"?`${esc(fn)} isn't looking right now.`:`${esc(conn)} passed on this one.`}</b> No reason is shared${X.by==="student"?`, and ${esc(fn)}'s data is deleted`:""}. Try the next student on your list.`;
-    main=`<div class="callout">${msg}</div><button class="btn sec" data-act="again" data-primary style="margin-top:12px">Back to matches ${K("⌘↩")}</button>`;
+    main=`<div class="callout">${msg}</div><button class="btn sec" data-act="again" data-primary style="margin-top:12px">Back to matches</button>`;
   }else if(X.stage===1){
     main=`<span class="eyebrow">Waiting for ${esc(conn)}</span><h2 style="font-size:17px">${esc(conn)} is reviewing the match</h2>${X.snoozed?`<p class="tag warn" style="margin-top:6px">${esc(conn)} snoozed it · reminder at 9:00 tomorrow</p>`:""}<p class="t2" style="margin-top:6px">${esc(conn)} sees why Starship picked ${esc(fn)} and decides whether to stand behind the intro. A "no" stays private.</p>
       ${X.passedFrom?`<p class="note">${esc(X.passedFrom)} passed it on to ${esc(conn)}, who knows ${esc(fn)} better. No reason is shared.</p>`:""}
-      <div class="row" style="margin-top:14px"><a class="btn" href="#connector" data-primary>${I("tray")} Answer as ${esc(conn)} ${K("⌘↩")}</a><button class="btn sec" data-act="nudge">Send a reminder</button></div>`;
+      <div class="row" style="margin-top:14px"><a class="btn" href="#connector" ${asConn} data-primary>${I("tray")} Answer as ${esc(conn)}</a><button class="btn sec" data-act="nudge">Send a reminder</button><button class="btn plain" data-act="withdraw">Withdraw request</button></div>`;
   }else if(X.stage===2){
-    main=`<span class="eyebrow">Approved</span><h2 style="font-size:17px">${esc(conn)} approved and is sending the intro</h2>${kindTag(X)}${howP(X,fn)}<div class="quote" style="margin-top:10px">“${esc(X.note)}”</div><p class="note">Starship never sends from a connector's account. ${esc(conn)} sends the message personally.</p>
-      <div class="row" style="margin-top:14px"><a class="btn" href="#connector" data-primary>${I("tray")} Open ${esc(conn)}'s inbox ${K("⌘↩")}</a></div>`;
+    main=`<span class="eyebrow">Approved</span><h2 style="font-size:17px">${esc(conn)} approved and is sending the intro</h2>${kindTag(X)}${howP(X,fn)}${standP(X)}<div class="quote" style="margin-top:10px">“${esc(X.note)}”</div><p class="note">Starship never sends from a connector's account. ${esc(conn)} sends the message personally.</p>
+      <div class="row" style="margin-top:14px"><a class="btn" href="#connector" ${asConn} data-primary>${I("tray")} Open ${esc(conn)}'s request</a></div>`;
   }else if(X.stage===3){
     main=`<span class="eyebrow">Intro sent · waiting for ${esc(fn)}</span><h2 style="font-size:17px">${esc(conn)} sent ${esc(fn)} the intro${X.channel?` via ${CH[X.channel]}`:""}</h2>${howP(X,fn)}<div class="quote" style="margin-top:10px">“${esc(X.note)}”</div><p class="note">You'll see ${esc(fn)}'s CV and contact details once ${esc(fn)} says yes.</p>
-      <div class="row" style="margin-top:14px"><a class="btn" href="#student" data-primary>${I("person")} Open as ${esc(fn)} ${K("⌘↩")}</a></div>`;
+      <div class="row" style="margin-top:14px"><a class="btn" href="#student" ${asMarie} data-primary>${I("person")} Open as ${esc(fn)}</a></div>`;
   }else if(X.stage===4){
-    main=`<span class="eyebrow">CV received</span><h2 style="font-size:17px">${esc(fn)} said yes and shared a CV</h2>${kindTag(X)}${howP(X,fn)}
+    main=`<span class="eyebrow">CV received</span><h2 style="font-size:17px">${esc(fn)} said yes and shared a CV</h2>${kindTag(X)}${howP(X,fn)}${standP(X)}
       <div class="facts"><div class="well"><small>Email</small><span class="mono" style="font-size:12px">${c.id}.test@example.com</span></div><div class="well"><small>CV</small>${esc(X.cv||c.name.replace(" ","_")+"_CV.pdf")}</div></div>
       <div class="quote" style="margin-top:10px">“${esc(X.note)}”<br><small class="t2">${esc(conn)}, connector${X.channel?` · sent via ${CH[X.channel]}`:""}</small></div>
-      <div class="row" style="margin-top:14px"><button class="btn lime" data-act="hire" data-primary>${I("check")} Mark as hired ${K("⌘↩")}</button><button class="btn sec" data-act="book">${I("calendar")} Book a 20-min call</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn lime" data-act="hire" data-primary>${I("check")} Mark as hired</button><button class="btn sec" data-act="book">${I("calendar")} Book a 20-min call</button></div>`;
   }else{
     main=`<div class="callout ok"><b>${STAR} ${esc(c.name)} starts in January.</b> Lobo's first hire through Starship. ${esc(conn)} gets your thank-you note.</div>
       <div class="inv"><div><span>Free period</span><span class="mono">ends today</span></div><div><span>Startup plan, 12 × €49</span><span class="mono">€588.00</span></div><div><span>First-year credit (2 free months)</span><span class="mono">−€98.00</span></div><div class="tot"><span>First year</span><span class="mono">€490.00</span></div></div>
@@ -922,6 +1083,7 @@ function vIntro(){
       <button class="btn sec" data-act="reset" style="margin-top:12px">${I("restart")} Restart the demo</button>`;
   }
   return `<p class="crumb">starship / roles / lobo / intros / <b>${esc(c.id)}</b></p>
+  ${introList()}
   <div class="head"><div><span class="eyebrow">Steps 4 and 5 · Approve and send</span><h1>${esc(c.name)} <span class="test" style="vertical-align:middle">Test profile</span></h1><p>${esc(S.role.title)} · via ${esc(conn)}</p></div></div>
   ${tracker(stage,X)}
   <div class="two"><div class="card">${main}</div><div class="card"><span class="eyebrow">Trust path</span>${path(c,tieOf(c,X.via))}<p class="note">Each side only sees what the step before allowed.</p></div></div>`;
@@ -938,10 +1100,11 @@ const draftText=()=>{const d=$("#draft");if(!d)return "";return (typeof d.innerT
 /* ---------- Connector side ---------- */
 function vConnector(){
   const X=S.intro;
-  if(S.con.unlinked) return `<div class="narrow">${empty("Your network is unlinked","Starship deleted your connections. Link them again any time to help friends get hired.",`<a class="btn" href="#mynet" data-primary>Link my network ${K("⌘↩")}</a>`)}</div>`;
+  if(S.member==="marie"&&!LINK) return `<div class="narrow">${empty("No requests right now","When a start-up asks you to introduce someone you know, it shows up here.","")}</div>`;
+  if(S.con.unlinked) return `<div class="narrow">${empty("Your network is unlinked","Starship deleted your connections. Link them again any time to help friends get hired.",`<a class="btn" href="#profile" data-primary>Link my network</a>`)}</div>`;
   if(LINK==="connector"&&X&&(X.declined||X.via!==LINK_VIA))return `<div class="narrow">${empty("Thanks, that's all","Lobo isn't told why. You can close this page.","")}</div>`;
   if(!X||X.declined||X.stage>2){const done=X&&!X.declined&&X.stage>2;
-    return `<div class="narrow">${empty(done?"Thanks, you're all caught up":"No requests right now",done?(LINK?"We'll tell you how your intro goes.":"We'll tell you how your intro goes. Meanwhile, three open roles fit people you know."):"When a startup asks you to introduce someone you know, it shows up here.",LINK?"":`<a class="btn" href="#suggest" data-primary>${I("briefcase")} See open roles ${K("⌘↩")}</a>`)}</div>`;}
+    return `<div class="narrow">${empty(done?"Thanks, you're all caught up":"No requests right now",done?(LINK?"We'll tell you how your intro goes.":"We'll tell you how your intro goes. Meanwhile, three open roles fit people you know."):"When a startup asks you to introduce someone you know, it shows up here.",LINK?"":`<a class="btn" href="#mhome" data-primary>${I("briefcase")} See who you could recommend</a>`)}</div>`;}
   const c=cand(X.cand),conn=tname(X.via),fn=first(c.name),t=tieOf(c,X.via),dr=draft(c,X.via);
   if(X.stage===2) return `<div class="narrow"><div class="head"><div><span class="eyebrow">Step 5 · Send</span><h1>Send ${esc(fn)} the intro</h1><p>Pick how you usually talk to ${esc(fn)}. Starship never sends from your account.</p></div></div>
     <div class="msg"><div class="msg-body"><span class="eyebrow" style="margin:0">Pre-written intro · edit anything</span>
@@ -969,53 +1132,92 @@ function vConnector(){
           <label class="opt"><b><input type="radio" name="kind" value="vouch" ${kind==="vouch"?"checked":""}>${I("award")} Vouch and introduce</b><small>I know their work and I'd stand behind it.</small></label>
           <label class="opt"><b><input type="radio" name="kind" value="intro" ${kind==="intro"?"checked":""}>${I("send")} Introduce only</b><small>I know them, but I can't speak for their work.</small></label></div></fieldset>
         <fieldset class="opts" id="howSet" tabindex="-1"><legend>How do you know ${esc(fn)}? Tick all that apply.</legend>${HOW.map(([v,l,s])=>{const on=v in pre;return `<div class="opt how" data-how="${v}"><label class="how-l"><input type="checkbox" name="how" value="${v}" ${on?"checked":""}><span>${l}${s?`<small>${s}</small>`:""}</span></label><select class="how-long" aria-label="How long? ${esc(l)}" ${on?"":"hidden"}><option value="">How long?</option>${LONGS.map(o=>`<option ${pre[v]===o?"selected":""}>${o}</option>`).join("")}</select></div>`;}).join("")}<p class="err" id="howErr" role="alert" hidden>Pick at least one</p></fieldset>
-        <fieldset class="opts" id="standBehind" ${kind==="vouch"?"":"hidden"}><legend>What can you stand behind?</legend>
-          <label class="opt"><input type="checkbox" checked><span>The quality of their work</span></label>
-          <label class="opt"><input type="checkbox" checked><span>They're reliable and professional</span></label>
-          <label class="opt"><input type="checkbox"><span>I'd work with them again</span></label></fieldset>
+        <fieldset class="opts" id="standBehind" ${kind==="vouch"?"":"hidden"}><legend>What can you stand behind? Pick as many as fit.</legend>
+          <div class="pickc">${SB.map((x,i)=>`<label><input type="checkbox" name="stand" value="${esc(x)}" ${i<2?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div></fieldset>
         <div class="field"><label for="v-note">One line for Lobo (${esc(fn)} sees it too)</label><textarea id="v-note">${esc(noteFor(c,t))}</textarea></div>
       </div>
     </div>
     <div class="actbar" id="actbar" ${g==="little"?"hidden":""}><button class="btn" type="submit" data-primary>${I("check")} Approve ${K("⌘↩")}</button><button class="btn sec" type="button" data-act="snooze">Not now</button><button class="btn plain" type="button" data-act="pass">Not a fit</button></div>
   </form></div>`;
 }
-function vSuggest(){
-  const me=tname(connId());
-  if(S.con.unlinked) return `<div class="narrow">${empty("Link your network first","Starship can only suggest roles where someone you know fits.",`<a class="btn" href="#mynet" data-primary>Link my network ${K("⌘↩")}</a>`)}</div>`;
+function vMHome(){
+  const X=S.intro,me=pname(),feed=[];
+  if(S.member==="conn"){
+    if(X&&!X.declined&&X.stage<=2)feed.push(`<a class="card feed new" href="#connector">${coAv(1)}<div><b>${X.stage===1?`Lobo asks: can you introduce ${esc(first(cand(X.cand).name))}?`:`Send ${esc(first(cand(X.cand).name))} the intro`}</b><div class="t2">${X.stage===1?"Takes about 30 seconds. Lobo is never told why you say no.":"Pick WhatsApp, email or LinkedIn. Starship never sends for you."}</div></div><span class="tag acc">${X.stage===1?"New request":"To do"}</span></a>`);
+    if(X&&!X.declined&&X.stage>=4)feed.push(`<div class="card feed">${av(cand(X.cand).name,"ok",1)}<div><b>${esc(first(cand(X.cand).name))} said yes to Lobo</b><div class="t2">${X.stage===5?"And got the job. Lobo sent you a thank-you note.":"The CV is with Lobo. Nice intro!"}</div></div><span class="tag ok">Reply</span></div>`);
+    feed.push(`<div class="card feed">${av("Lea Fischer","ok",1)}<div><b>Lea Fischer has a second interview at Ledgerly</b><div class="t2">From an intro you made in November · demo company</div></div><span class="tag">Update</span></div>`);
+  }else{
+    if(X&&X.cand==="marie"&&!X.declined&&X.stage===3&&!S.student.deleted)feed.push(`<a class="card feed new" href="#student">${av(tname(X.via),"acc",1)}<div><b>${esc(tname(X.via))} wants to introduce you to Lobo</b><div class="t2">Marketing working student · say yes to share your CV</div></div><span class="tag acc">New intro</span></a>`);
+    if(X&&X.cand==="marie"&&!X.declined&&X.stage>=4)feed.push(`<a class="card feed" href="#student">${coAv(1)}<div><b>${X.stage===5?"You got the job at Lobo":"Lobo is reviewing your CV"}</b><div class="t2">${X.stage===5?"You start in January.":"Start-ups on Starship answer within 5 working days."}</div></div><span class="tag ok">Status</span></a>`);
+    feed.push(`<a class="card feed" href="#student">${av("Kiez Coffee","acc",1)}<div><b>Kiez Coffee sent you feedback</b><div class="t2">“They liked your Instagram work and asked Anna to keep you in mind for spring.”</div></div><span class="tag">Answer</span></a>`);
+    if(!seeking())feed.length=0;
+  }
   const rows=OPEN_ROLES.filter(r=>!S.con.hidden.has(r.id));
-  return `<div class="head"><div><span class="eyebrow">Connector · ${esc(me)}</span><h1>Open roles where you know someone</h1><p>No more referral posts lost in Slack. Starship only shows roles where someone in your network fits. Nobody is contacted until you send something yourself.</p></div>${S.con.digest?'<span class="tag sky">Weekly digest on</span>':""}</div>
-  ${rows.length?`<div style="display:flex;flex-direction:column;gap:12px">${rows.map(r=>{const done=S.con.suggested.has(r.id);return `<div class="card role-card">
+  return `<div class="head"><div><span class="eyebrow">Member · ${esc(me)}${seeking()?" · looking for a job":" · connector"}</span><h1>Hi ${esc(me)}</h1><p>What came in, who replied, and who you could recommend.</p></div><a class="btn sec" href="#profile">${I("person")} Edit profile</a></div>
+  <span class="eyebrow">What's new</span>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">${feed.length?feed.join(""):`<div class="well t2">Nothing new right now.</div>`}</div>
+  <div class="sec-h" style="margin-top:0"><h2>You could recommend someone</h2><p>Open roles where someone in your network fits. Nobody is contacted until you send something yourself.</p></div>
+  ${S.con.unlinked||S.member==="marie"&&false?"":rows.length?`<div style="display:flex;flex-direction:column;gap:12px">${rows.map(r=>{const done=S.con.suggested.has(r.id);return `<div class="card role-card">
     <div class="row"><div class="row" style="flex-wrap:nowrap;min-width:0"><span class="av acc lg">${esc(ini(r.co))}</span><div style="min-width:0"><b style="font-size:14px">${esc(r.co)} · ${esc(r.role)}</b><div class="t2">${esc(r.meta)} · demo company</div></div></div><span class="tag ok">Fit ${r.fit}</span></div>
     <div class="well"><small class="t2" style="display:block;font-size:11px;font-weight:600">You might know</small><b>${esc(r.who)}</b> · ${esc(r.how)} <span class="test">Test</span></div>
     <div class="row" style="justify-content:flex-start">${done?`<span class="tag ok">${I("check")} Suggested · ${esc(r.co)} will ask you to send the intro</span>`:`<button class="btn" data-act="suggest" data-id="${r.id}">${I("send")} Suggest ${esc(first(r.who))}</button><button class="btn plain" data-act="hide" data-id="${r.id}">Not someone I'd recommend</button>`}</div></div>`}).join("")}</div>`
-  :empty("You've gone through every open role","New roles show up here when a startup in your network starts hiring.","")}`;
+  :`<div class="well t2">You've gone through every open role. New ones show up here.</div>`}`;
 }
 function vRecord(){
-  const me=tname(connId());
-  const X=S.intro,cur=X&&!X.declined&&X.stage>=3?cand(X.cand):null,hired=X&&X.stage===5;
+  const me=pname(),X=S.intro;
+  if(S.member==="marie"){
+    const lobo=X&&X.cand==="marie"&&X.stage>=3&&!(X.declined&&X.by!=="student")?[{n:"Lobo",role:S.role.title,via:tname(X.via),st:X.declined?"Said no":X.stage===5?"Hired":X.stage===4?"Reviewing":"New",tag:X.stage===5?"ok":"acc"}]:[];
+    const rows=lobo.concat([{n:PAST.co,role:PAST.role,via:PAST.via,st:"Not selected · feedback received",tag:""}]);
+    return `<div class="head"><div><span class="eyebrow">Member · Marie</span><h1>Your track record <span class="test" style="vertical-align:middle">Demo data</span></h1><p>Every intro you got, and every intro you made for friends.</p></div></div>
+    <div class="tiles"><div class="tile"><b>${rows.length}</b><span>intros received</span></div><div class="tile"><b>${1+(lobo.length&&X.stage>=4?1:0)}</b><span>companies saw your CV</span></div><div class="tile"><b>${rows.length}</b><span>answers received</span></div><div class="tile"><b>0</b><span>intros you made</span></div></div>
+    <div class="card"><span class="eyebrow">Intros you received</span>${rows.map(r=>`<div class="lrow">${av(r.n,"acc")}<div style="min-width:0"><b>${esc(r.n)}</b><div class="t2">${esc(r.role)} · via ${esc(r.via)}</div></div><span class="tag ${r.tag}">${esc(r.st)}</span></div>`).join("")}</div>
+    <div class="card" style="margin-top:12px"><span class="eyebrow">Intros you made</span><p class="t2">None yet. When a start-up looks for someone you know, you'll see the request on your home page.</p></div>`;
+  }
+  const cur=X&&!X.declined&&X.stage>=3?cand(X.cand):null,hired=X&&X.stage===5;
   const sentVia=X&&X.channel?` · sent via ${CH[X.channel]}`:"";
   const rows=(cur?[{n:cur.name,co:"Lobo",role:S.role.title,when:"Dec 2026",st:hired?"Hired":X.stage===4?"CV received":"Intro sent",tag:hired?"ok":"acc",note:hired?`“Thank you ${me}, ${first(cur.name)} starts in January!” · thank-you offered`:(X.kind==="vouch"?"You vouched":"You introduced")+sentVia}]:[]).concat(HIST);
-  return `<div class="head"><div><span class="eyebrow">Connector · ${esc(me)}</span><h1>Your track record <span class="test" style="vertical-align:middle">Demo data</span></h1><p>Startups see your badge next to your name. It's built from how fast you answer and how your intros turn out, never from how many you send.</p></div><span class="tag ok">${I("award")} Trusted connector</span></div>
+  return `<div class="head"><div><span class="eyebrow">Member · ${esc(me)}</span><h1>Your track record <span class="test" style="vertical-align:middle">Demo data</span></h1><p>Start-ups see your badge next to your name. It's built from how fast you answer and how your intros turn out, never from how many you send.</p></div><span class="tag ok">${I("award")} Trusted connector</span></div>
   <div class="tiles"><div class="tile"><b>${rows.length}</b><span>intros made</span></div><div class="tile"><b>${1+(hired?1:0)}</b><span>hires</span></div><div class="tile"><b>4 h</b><span>median reply time</span></div><div class="tile"><b>${S.con.suggested.size}</b><span>roles suggested this week</span></div></div>
   <div class="two"><div class="card"><span class="eyebrow">History</span>${rows.map(r=>`<div class="lrow">${av(r.n,"ok")}<div style="min-width:0"><b>${esc(r.n)}</b> → ${esc(r.co)}<div class="t2">${esc(r.role)} · ${esc(r.when)}</div><div class="t2">${esc(r.note)}</div></div><span class="tag ${r.tag}">${esc(r.st)}</span></div>`).join("")}</div>
-  <div class="card"><span class="eyebrow">Thank-yous</span><p style="margin:4px 0 10px">Some startups offer a thank-you when your intro leads to a hire. It never changes who you vouch for, so it's your call what happens with it.</p>
-    <div class="field"><label for="thanks">When a startup offers a thank-you</label><select id="thanks">${[["keep","Pay it to me"],["donate","Donate it to the ESCP Marketing Club"],["decline","Decline it politely"]].map(([v,l])=>`<option value="${v}" ${S.con.thanks===v?"selected":""}>${l}</option>`).join("")}</select></div>
+  <div class="card"><span class="eyebrow">Thank-yous</span><p style="margin:4px 0 10px">Some start-ups offer a thank-you when your intro leads to a hire. It never changes who you vouch for, so it's your call what happens with it.</p>
+    <div class="field"><label for="thanks">When a start-up offers a thank-you</label><select id="thanks">${[["keep","Pay it to me"],["donate","Donate it to the ESCP Marketing Club"],["decline","Decline it politely"]].map(([v,l])=>`<option value="${v}" ${S.con.thanks===v?"selected":""}>${l}</option>`).join("")}</select></div>
     <p class="note">Why this works: people who help others build a reputation that makes others want to help them back (Roberts et al., 2021).</p></div></div>`;
 }
 const sw=(id,on,label,sub)=>`<div class="set"><div><b>${label}</b><small>${sub}</small></div><label class="sw"><input type="checkbox" id="${id}" data-set="${id}" ${on?"checked":""} aria-label="${esc(label)}"><i></i></label></div>`;
-function vMyNet(){
+function vProfile(){
+  const isM=S.member==="marie",p=S.prof[S.member],me=pname();
+  if(isM&&S.student.deleted) return `<div class="narrow">${empty("Your data is deleted","Starship no longer holds anything about you. If someone puts you forward again, you'll get a fresh link and can decide then.","")}</div>`;
   const m=TEAM.find(t=>t.id===connId()),studs=Math.round(m.conns*STUDENTS/MERGED);
-  if(S.con.unlinked) return `<div class="narrow">${empty("Your network is unlinked","All your connections were deleted from Starship.",`<button class="btn" data-act="relink" data-primary>${I("link")} Link it again ${K("⌘↩")}</button>`)}</div>`;
-  return `<div class="narrow"><div class="head"><div><span class="eyebrow">Connector · ${esc(m.name)}</span><h1>My network</h1><p>You decide what Starship may use and how often it asks you.</p></div></div>
-  <div class="card"><div class="lrow" style="padding-top:0">${I("doc","lg")}<div><b>Connections.csv</b><div class="t2">${fmt(m.conns)} contacts · ${fmt(studs)} are students · linked 28 Nov 2026</div></div><label class="btn sec" for="relinkCsv">Replace</label><input type="file" id="relinkCsv" accept=".csv" hidden></div>
-    ${sw("paused",S.con.paused,"Pause new requests","Startups see you as paused. Good for exam weeks.")}
+  const X=S.intro,shared=X&&X.cand==="marie"&&X.stage>=4&&!X.declined;
+  const src=andJoin(cand("marie").ties.map(t=>tname(t.who)+"'s"))+" LinkedIn exports";
+  const dataRows=isM?[["Name","Marie Schulz",src],["Studies","MiM, ESCP Berlin (Bachelor at ESCP 2022–2025)","Public LinkedIn profile"],["Past roles","Brightbox, content (Sep 2024–Aug 2025); Studio Nord (Jan–Jun 2024)","Public LinkedIn profile"],["CV and email",shared?"Shared with Lobo":"Not shared with anyone",shared?"You said yes":"Only after you say yes"]]
+    :[["Used","Name, current role, employer, school of your connections",""],["Never used","Messages, emails, phone numbers",""]];
+  return `<div class="narrow"><div class="head"><div><span class="eyebrow">Member · ${esc(me)}</span><h1>Profile</h1><p>One profile for helping others and, if you want, for finding a job yourself.</p></div></div>
+  <div class="card">${sw("seeking",p.seeking,"I'm looking for a job myself","Turn this off to use Starship only as a connector. The student parts disappear.")}</div>
+  <div class="card" style="margin-top:12px"><span class="eyebrow">About you</span>
+    <div class="form" style="margin-top:6px"><div class="field full"><label for="p-head">Headline</label><input id="p-head" data-pf="headline" value="${esc(p.headline)}"></div>
+    <div class="field full"><label for="p-bio">A few words about you</label><textarea id="p-bio" data-pf="bio">${esc(p.bio)}</textarea></div>
+    ${tokEd("prof:skills","Your skills and strengths","full","pskills")}</div>
+    <label class="drop" id="pcvDrop" for="pcv" style="margin-top:14px">${I("upload","lg")}<b id="pcvName">${p.cv?esc(p.cv)+" added":"Upload your CV"}</b><span class="t2">PDF. Only shared when you say yes to an intro.</span><input type="file" id="pcv" accept=".pdf" hidden></label></div>
+  ${p.seeking?`<div class="card" style="margin-top:12px"><span class="eyebrow">Availability</span>
+    <div class="form" style="margin-top:6px"><div class="field full"><span class="lbl">Hours</span>${pills("p-hours",["8–12 h/week","16–20 h/week","Full-time internship"],p.hours||"16–20 h/week")}</div>
+    <div class="field"><label for="p-from">From</label><input id="p-from" data-pf="from" value="${esc(p.from||"")}" placeholder="e.g. January 2027"></div>
+    ${tokEd("prof:interests","Interested in","full","interests")}</div>
+    <p class="note">Start-ups see a small "Open to roles" tag on a match. It doesn't change the fit ranking.</p></div>`:""}
+  <div class="card" style="margin-top:12px"><span class="eyebrow">My network</span>
+    ${isM?`<label class="drop" for="mcsv" style="margin-top:6px">${I("link","lg")}<b>Link your LinkedIn connections</b><span class="t2">Help friends get hired and see who could introduce you. LinkedIn → Settings → Data privacy → Get a copy of your data → Connections</span><input type="file" id="mcsv" accept=".csv" hidden></label>`
+    :S.con.unlinked?`<div class="lrow" style="padding-top:0">${I("link","lg")}<div><b>Your network is unlinked</b><div class="t2">All your connections were deleted.</div></div><button class="btn" data-act="relink">Link it again</button></div>`
+    :`<div class="lrow" style="padding-top:0">${I("doc","lg")}<div><b>Connections.csv</b><div class="t2">${fmt(m.conns)} contacts · ${fmt(studs)} are students · linked 28 Nov 2026</div></div><label class="btn sec" for="relinkCsv">Replace</label><input type="file" id="relinkCsv" accept=".csv" hidden></div>
+    ${sw("paused",S.con.paused,"Pause new requests","Start-ups see you as paused. Good for exam weeks.")}
     ${sw("digest",S.con.digest,"Weekly digest","One email on Monday with all requests and open roles, instead of one at a time.")}
-  </div>
-  <div class="card" style="margin-top:12px"><span class="eyebrow">Never suggest these people</span><p class="t2" style="margin-bottom:8px">They won't show up in any startup's matches through you. Nobody is told.</p>
-    <div class="tokens">${S.con.excluded.map((p,i)=>`<span class="token">${esc(p)}<button type="button" class="tok-x" data-act="unexclude" data-id="${i}" aria-label="Remove ${esc(p)}">${I("x")}</button></span>`).join("")}<input id="exIn" class="tok-in" placeholder="Add a name and press Enter" style="min-width:160px" aria-label="Add a person to exclude"></div></div>
-  <div class="card" style="margin-top:12px"><span class="eyebrow">What Starship uses</span>
-    <div class="facts"><div class="well"><small>Used</small>Name, current role, employer, school</div><div class="well"><small>Never used</small>Messages, emails, phone numbers</div></div>
-    ${S.con.confirmUnlink?`<div class="confirm"><b class="danger">Delete all ${fmt(m.conns)} connections?</b><span class="t2">Open intros stay, nothing new is matched.</span><button class="btn red" data-act="unlink">Delete</button><button class="btn sec" data-act="cancelUnlink">Cancel</button></div>`:`<button class="btn sec danger" data-act="askUnlink" style="margin-top:12px">${I("trash")} Unlink and delete my network</button>`}</div></div>`;
+    <div style="padding-top:12px"><b>Never suggest these people</b><p class="t2" style="margin:2px 0 8px">They won't show up in any start-up's matches through you. Nobody is told.</p>
+    <div class="tokens">${S.con.excluded.map((x,i)=>`<span class="token">${esc(x)}<button type="button" class="tok-x" data-act="unexclude" data-id="${i}" aria-label="Remove ${esc(x)}">${I("x")}</button></span>`).join("")}<input id="exIn" class="tok-in" placeholder="Add a name and press Enter" style="min-width:160px" aria-label="Add a person to exclude"></div></div>`}</div>
+  <div class="card" style="margin-top:12px"><span class="eyebrow">My data</span>
+    ${dataRows.map(([k,v,t])=>`<div class="lrow" style="grid-template-columns:110px minmax(0,1fr)"><b>${k}</b><div>${esc(v)}${t?`<div class="t2">${esc(t)}</div>`:""}</div></div>`).join("")}
+    <p class="t2" style="margin-top:8px">If no intro happens, data about students is deleted automatically after 30 days.</p>
+    <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn sec" data-act="copyReq">Request a copy</button>${isM?(S.student.confirmDel?"":`<button class="btn sec danger" data-act="askDel">${I("trash")} Delete everything</button>`):S.con.unlinked?"":(S.con.confirmUnlink?"":`<button class="btn sec danger" data-act="askUnlink">${I("trash")} Unlink and delete my network</button>`)}</div>
+    ${isM&&S.student.confirmDel?`<div class="confirm"><b class="danger">Delete all your data?</b><span class="t2">You'll leave every network on Starship and open intros are withdrawn.</span><button class="btn red" data-act="del">Delete</button><button class="btn sec" data-act="cancelDel">Cancel</button></div>`:""}
+    ${!isM&&S.con.confirmUnlink?`<div class="confirm"><b class="danger">Delete all ${fmt(m.conns)} connections?</b><span class="t2">Open intros stay, nothing new is matched.</span><button class="btn red" data-act="unlink">Delete</button><button class="btn sec" data-act="cancelUnlink">Cancel</button></div>`:""}</div></div>`;
 }
 
 /* ---------- Student side (Marie) ---------- */
@@ -1026,6 +1228,7 @@ function studentItems(){
 }
 function vStudent(){
   if(S.student.deleted) return `<div class="narrow">${empty("Your data is deleted","Starship no longer holds anything about you. If someone puts you forward again, you'll get a fresh link and can decide then.","")}</div>`;
+  if(!S.prof.marie.seeking&&!LINK) return `<div class="narrow">${empty("You're not looking for a job","Turn on job search in your profile to get intros from people you know.",`<a class="btn" href="#profile" data-primary>Open profile</a>`)}</div>`;
   const items=studentItems();if(!items.includes(S.student.sel))S.student.sel=items[0];
   const X=S.intro,sel=S.student.sel,c=cand("marie");
   const itemHtml=id=>{const lobo=id==="lobo";const st=lobo?(X.declined?"Said no":X.stage===3?"New":X.stage===4?"Lobo is reviewing":"Offer accepted"):"Not selected";
@@ -1057,32 +1260,9 @@ function vStudent(){
         ${chatBox}`;
     }
   }
-  return `<div class="head"><div><span class="eyebrow">Student · Marie · no sign-up needed</span><h1>My intros</h1><p>Everyone who put you forward, and where each one stands. No more applications into the void.</p></div></div>
+  return `<div class="head"><div><span class="eyebrow">Marie · ${LINK?"no sign-up needed":"looking for a job"}</span><h1>My intros</h1><p>Everyone who put you forward, and where each one stands. No more applications into the void.</p></div></div>
   <div class="mail"><div class="list" role="listbox" aria-label="Your intros">${items.map(itemHtml).join("")}</div><article class="card detail" aria-live="polite">${detail}</article></div>`;
 }
-function vAvail(){
-  if(S.student.deleted) return vStudent();
-  const s=S.student;
-  return `<div class="narrow"><div class="head"><div><span class="eyebrow">Student · Marie · next step, not part of the pilot</span><h1>Availability</h1><p>Tell the people who know you that you're looking. Startups see a small "Open to roles" tag on a match. It doesn't change the fit ranking.</p></div><span class="tag">Next step</span></div>
-  <div class="card">${sw("open",s.open,"Open to new roles","Colleagues who already know you see this, so they aren't asked about you when you're not looking.")}
-    <div class="form" style="margin-top:12px"><div class="field"><label for="a-hours">Hours</label><select id="a-hours">${["8–12 h/week","16–20 h/week","Full-time internship"].map(o=>`<option ${o===s.hours?"selected":""}>${o}</option>`).join("")}</select></div>
-    <div class="field"><label for="a-start">From</label><input id="a-start" value="January 2027"></div>
-    <div class="field full"><span class="lbl">Interested in</span><div class="tokens">${s.interests.map(i=>`<span class="token">${esc(i)}</span>`).join("")}</div></div></div>
-    <div class="row" style="margin-top:16px"><button class="btn" data-act="saveAvail" data-primary>Save ${K("⌘↩")}</button></div></div>
-  <div class="card" style="margin-top:12px"><span class="eyebrow">Later: bring your own network</span><p>Students could link their own connections and see which friends can introduce them where.</p><span class="tag" style="margin-top:8px">Coming later · not part of the pilot</span></div></div>`;
-}
-function vPrivacy(){
-  if(S.student.deleted) return vStudent();
-  const X=S.intro,shared=X&&X.cand==="marie"&&X.stage>=4&&!X.declined;
-  const src=andJoin(cand("marie").ties.map(t=>tname(t.who)+"'s"))+" LinkedIn exports";
-  const rows=[["Name","Marie Schulz",src],["Studies","MiM, ESCP Berlin (Bachelor at ESCP 2022–2025)","Public LinkedIn profile"],["Past roles","Brightbox, content (Sep 2024–Aug 2025); Studio Nord (Jan–Jun 2024)","Public LinkedIn profile"],["Availability","Open to roles, 16–20 h/week","You, on the availability page"],["CV and email",shared?"Shared with Lobo":"Not shared with anyone",shared?"You said yes on "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"Only after you say yes"]];
-  return `<div class="narrow"><div class="head"><div><span class="eyebrow">Student · Marie</span><h1>My data</h1><p>Everything Starship holds about you, where it came from, and who has seen it.</p></div></div>
-  <div class="card">${rows.map(([k,v,s])=>`<div class="lrow" style="grid-template-columns:110px minmax(0,1fr)"><b>${k}</b><div>${esc(v)}<div class="t2">${esc(s)}</div></div></div>`).join("")}</div>
-  <div class="card" style="margin-top:12px"><span class="eyebrow">Your rights</span><p>If no intro happens, your data is deleted automatically after 30 days. You can also ask for a copy or delete everything now.</p>
-    <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn sec" data-act="copyReq">Request a copy</button>${S.student.confirmDel?"":`<button class="btn sec danger" data-act="askDel">${I("trash")} Delete everything</button>`}</div>
-    ${S.student.confirmDel?`<div class="confirm"><b class="danger">Delete all your data?</b><span class="t2">You'll leave every network on Starship and open intros are withdrawn.</span><button class="btn red" data-act="del">Delete</button><button class="btn sec" data-act="cancelDel">Cancel</button></div>`:""}</div></div>`;
-}
-
 function vNetwork(){
   return `${crumb("networks")}
   <div class="head"><div><span class="eyebrow">Step 2 · Scan</span><h1>Networks connected</h1><p>Colleagues, alumni and friends link their LinkedIn. Each one adds the students they know. Students don't sign up.</p></div><button class="btn" data-act="invite" data-primary>${I("people")} Invite a connector ${K("⌘↩")}</button></div>
@@ -1096,39 +1276,49 @@ function vNetwork(){
 }
 
 /* ---------- Router ---------- */
-const R={home:vHome,brief:vBrief,matches:vMatches,intro:vIntro,network:vNetwork,connector:vConnector,suggest:vSuggest,record:vRecord,mynet:vMyNet,student:vStudent,avail:vAvail,privacy:vPrivacy};
+const R={home:vSite,dash:vDash,brief:vBrief,matches:vMatches,intro:vIntro,network:vNetwork,mhome:vMHome,connector:vConnector,student:vStudent,record:vRecord,profile:vProfile};
 let cur="home";
 function render(keepScroll){
   let h=(location.hash||"#home").slice(1);
+  if(LEGACY[h]){h=LEGACY[h];try{history.replaceState(null,"","#"+h);}catch(_){}}
   if(LINK&&h!==LINK){h=LINK;try{history.replaceState(null,"","#"+LINK);}catch(_){}}
   cur=R[h]?h:"home";
-  const c=$("#content"),top=c.scrollTop,v=VIEWS[cur];
+  const v=VIEWS[cur],site=cur==="home";
+  document.body.classList.toggle("on-site",site);
+  if(site){
+    const top=window.scrollY;$("#site").innerHTML=vSite();$("#content").innerHTML="";
+    window.scrollTo(0,keepScroll?top:0);document.title="Starship · Hire students your team already knows";bind();return;
+  }
+  $("#site").innerHTML="";
+  if(v.role==="member"){S.mode="member";if(v.who&&!LINK)S.member=v.who;}else S.mode="startup";
+  const c=$("#content"),top=c.scrollTop;
   c.innerHTML=`<div class="pane">${R[cur]()}</div>`;
   if(keepScroll)c.scrollTop=top;else{c.scrollTop=0;if(LINK)window.scrollTo(0,0);}
   $("#side").innerHTML=sidebar(cur);
   if(LINK){$("#ttl").textContent=LINK==="connector"?"Starship · request from Lobo":"Starship · intro to Lobo";$("#sub").textContent=`Private link for ${LINK==="connector"?tname(LINK_VIA):"Marie"} · no sign-up`;}
-  else{$("#ttl").textContent=v.t;$("#sub").textContent=v.role==="connector"?v.s.replace("Dennis",tname(connId())):v.s;}
-  $$("#seg a").forEach(a=>a.classList.toggle("on",a.dataset.role===v.role));
-  document.title=LINK?$("#ttl").textContent:(cur==="home"?"":v.t+" · ")+"Starship MVP";
+  else{$("#ttl").textContent=v.t;$("#sub").textContent=v.role==="member"?`${pname()} · ${seeking()?"looking for a job":"connector"}`:v.s;}
+  $$("#seg a").forEach(a=>a.classList.toggle("on",a.dataset.role===S.mode));
+  document.title=LINK?$("#ttl").textContent:v.t+" · Starship";
   bind();
 }
 function go(h){if(LINK)h=LINK;if(location.hash==="#"+h)render();else location.hash=h;}
 window.addEventListener("hashchange",()=>render());
 
 /* ---------- Actions ---------- */
-function syncBrief(){const r=S.role,g=id=>$("#"+id);if(!g("f-title"))return;r.title=g("f-title").value;r.hours=g("f-hours").value;r.start=g("f-start").value;r.desc=g("f-desc").value;S.ad=g("f-ad").value;}
+function syncBrief(){const r=S.role,g=id=>$("#"+id);if(!g("f-title"))return;r.title=g("f-title").value;const hc=$("input[name=f-hours]:checked");if(hc)r.hours=hc.value;r.start=g("f-start").value;r.city=g("f-city").value||r.city;r.desc=g("f-desc").value;S.ad=g("f-ad").value;}
 const A={
   palette:()=>openPalette(),
-  hintoff:()=>{S.hintOff=true;try{localStorage.setItem("starship-hint","off")}catch(_){}render(true);},
   fill:()=>{if(S.filling)return;syncBrief();S.filling=true;render(true);setTimeout(()=>{S.filling=false;fillRole();if(cur==="brief"){render(true);const g=$("#go");g&&g.focus();}toast("Fields filled from the ad");},600);},
-  ask:()=>{if(S.intro&&!S.intro.declined)return;const c=cand(S.selected),w=viaId(c);if(!canAsk(c,w))return;if(S.con.paused&&w===connId())return;S.intro=newIntro(c.id,w);toast("Intro requested from "+tname(w));go("intro");},
+  ask:()=>{if(S.intro&&!S.intro.declined)return;const c=cand(S.selected),w=viaId(c);if(!canAsk(c,w))return;if(S.con.paused&&w===connId())return;S.intro=newIntro(c.id,w);S.member="conn";toast("Intro requested from "+tname(w));go("intro");},
   save:()=>{const id=S.selected;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);toast(S.saved.has(id)?"Saved to shortlist":"Removed from shortlist");render(true);},
+  saveSearch:()=>{if(!S.savedSearch){S.savedSearch=true;S.searches.unshift({title:S.role.title||ROLE0.title,when:"Today",n:LIST().length});}toast("Search saved. Find it on your overview.");render(true);},
   share:()=>copyText(location.href.split("#")[0]+"#matches","Link copied"),
   nudge:()=>toast("Reminder scheduled for tomorrow morning"),
+  withdraw:()=>{S.intro=null;toast("Request withdrawn. Nobody is told.");go("matches");},
   book:()=>toast("Calendar link sent to "+first(cand(S.intro.cand).name)),
   hire:()=>{S.intro.stage=5;toast("Hire confirmed");render();},
   again:()=>{S.intro=null;go("matches");},
-  reset:()=>{S.intro=null;S.searched=false;S.selected="marie";S.saved.clear();S.role=blankRole();S.filled=false;S.ad=AD0;S.pick={};S.declined.clear();Object.assign(S.con,{paused:false,digest:false,excluded:[],confirmUnlink:false,unlinked:false});S.con.suggested.clear();S.con.hidden.clear();Object.assign(S.student,{open:true,deleted:false,confirmDel:false,chat:[],typing:false,sel:"lobo"});toast("Demo restarted");go("brief");},
+  reset:()=>{S.intro=null;S.searched=false;S.selected="marie";S.saved.clear();S.role=blankRole();S.filled=false;S.ad=AD0;S.pick={};S.declined.clear();S.savedSearch=false;S.searches=S.searches.filter(x=>x.demo);S.member="conn";S.prof.marie.seeking=true;S.prof.conn.seeking=false;Object.assign(S.con,{paused:false,digest:false,excluded:[],confirmUnlink:false,unlinked:false});S.con.suggested.clear();S.con.hidden.clear();Object.assign(S.student,{deleted:false,confirmDel:false,chat:[],typing:false,sel:"lobo"});toast("Demo restarted");go("brief");},
   snooze:()=>{S.intro.snoozed=true;toast("Snoozed. We'll remind you at 9:00 tomorrow.");render(true);},
   passOn:()=>{const X=S.intro,n=nextTie(X);
     if(n){X.passedFrom=tname(X.via);X.tried.push(n.who);X.via=n.who;X.gate=null;X.snoozed=false;toast(`Passed to ${tname(n.who)}. Lobo isn't told why.`);render();}
@@ -1140,14 +1330,13 @@ const A={
   cancelUnlink:()=>{S.con.confirmUnlink=false;render(true);},
   unlink:()=>{S.con.unlinked=true;S.con.confirmUnlink=false;toast("Your network is deleted");render();},
   relink:()=>{S.con.unlinked=false;toast("Network linked again");render();},
-  saveAvail:()=>{S.student.hours=$("#a-hours").value;toast(S.student.open?"Saved. You're open to roles.":"Saved. You're hidden from new matches.");render(true);},
   copyReq:()=>toast("Request logged. You'd get a copy within 30 days."),
   askDel:()=>{S.student.confirmDel=true;render(true);},
   cancelDel:()=>{S.student.confirmDel=false;render(true);},
   del:()=>{S.student.deleted=true;S.student.confirmDel=false;const X=S.intro;if(X&&X.cand==="marie"&&!X.declined&&X.stage<5){X.declined=true;X.by="student";}if(S.selected==="marie")S.selected="luca";toast("Deleted. Starship holds nothing about you now.");render();},
   pass:()=>{const X=S.intro;S.declined.add(X.cand+":"+X.via);X.declined=true;X.snoozed=false;X.by="connector";toast("Thanks. Nobody is told why.");go("intro");},
   copy:()=>{S.intro.channel="copy";const ch=$("#chosen");if(ch)ch.textContent="Chosen: "+CH.copy;copyText(draftText(),"Message copied");},
-  sent:()=>{const X=S.intro;X.stage=3;S.student.sel="lobo";toast(X.channel?"Marked as sent via "+CH[X.channel]:"Marked as sent");go("student");},
+  sent:()=>{const X=S.intro;X.stage=3;S.student.sel="lobo";S.member="marie";toast(X.channel?"Marked as sent via "+CH[X.channel]:"Marked as sent");go("student");},
   yes:()=>{S.intro.stage=4;toast("CV shared with Lobo");go("intro");},
   no:()=>{S.intro.declined=true;S.intro.by="student";toast("Done. Your data is deleted.");go("intro");},
   invite:()=>copyText(location.href.split("#")[0]+"#network","Invite link copied"),
@@ -1182,13 +1371,23 @@ function dropZone(zoneId,inputId,nameId,onFile){
 }
 function setHow(v,on){const i=$(`input[name=how][value="${v}"]`);if(i)i.checked=on;}
 function syncHowSel(){$$(".opt.how").forEach(o=>{o.querySelector("select").hidden=!o.querySelector("input").checked;});}
+function addTok(spec,v){const arr=arrOf(spec);if(!v||arr.some(x=>x.toLowerCase()===v.toLowerCase()))return false;arr.push(v);return true;}
 function bind(){
   $$("[data-act]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();A[b.dataset.act](b);}));
+  $$("[data-persona]").forEach(b=>b.addEventListener("click",()=>{S.member=b.dataset.persona;if(cur==="student"&&S.member!=="marie")go("mhome");else render(true);}));
+  $$("[data-persona-go]").forEach(a=>a.addEventListener("click",()=>{S.member=a.dataset.personaGo;S.mode="member";}));
+  $$("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=$("#"+a.dataset.jump);t&&t.scrollIntoView&&t.scrollIntoView({behavior:"smooth",block:"start"});}));
+  $$("[data-explore]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();S.selected=b.dataset.explore;go(S.searched?"matches":"brief");if(!S.searched)toast("Write a brief first, then Starship ranks them for the role");}));
+  $$(".sug[data-sug]").forEach(b=>b.addEventListener("click",()=>{const spec=b.dataset.sug;if(spec.startsWith("role"))syncBrief();addTok(spec,b.dataset.v);render(true);}));
+  $$("[data-pf]").forEach(i=>i.addEventListener("change",()=>{S.prof[S.member][i.dataset.pf]=i.value;toast("Saved");}));
+  $$("input[name=p-hours]").forEach(r=>r.addEventListener("change",()=>{S.prof[S.member].hours=r.value;toast("Saved");}));
+  const pcv=$("#pcv");if(pcv)dropZone("pcvDrop","pcv","pcvName",f=>{S.prof[S.member].cv=f.name;toast("CV added to your profile");});
+  const mc=$("#mcsv");if(mc)mc.addEventListener("change",e=>{const f=e.target.files[0];if(f)toast(f.name+" added. The mockup doesn't read the file.");});
   $$(".item[data-sel]").forEach(b=>b.addEventListener("click",()=>{S.student.sel=b.dataset.sel;render(true);}));
   $$("input[name=kind]").forEach(r=>r.addEventListener("change",()=>{$("#standBehind").hidden=r.value!=="vouch";}));
   /* Brief chips */
-  $$(".tok-in[data-tokin]").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const v=inp.value.trim(),k=inp.dataset.tokin;if(!v)return;syncBrief();if(!S.role[k].some(x=>x.toLowerCase()===v.toLowerCase()))S.role[k].push(v);render(true);const n=$(`[data-tokin="${k}"]`);n&&n.focus();}));
-  $$(".tok-x[data-tok]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.tok;syncBrief();const gone=S.role[k].splice(+b.dataset.i,1)[0];render(true);const n=$(`[data-tokin="${k}"]`);n&&n.focus();toast("Removed "+gone);}));
+  $$(".tok-in[data-tokin]").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const v=inp.value.trim(),k=inp.dataset.tokin;if(!v)return;if(k.startsWith("role"))syncBrief();addTok(k,v);render(true);const n=$(`[data-tokin="${k}"]`);n&&n.focus();}));
+  $$(".tok-x[data-tok]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.tok;if(k.startsWith("role"))syncBrief();const gone=arrOf(k).splice(+b.dataset.i,1)[0];render(true);const n=$(`[data-tokin="${k}"]`);n&&n.focus();toast("Removed "+gone);}));
   /* Matches: pick the colleague who makes the intro */
   $$("input[name=tie]").forEach(r=>r.addEventListener("change",()=>{S.pick[S.selected]=r.value;render(true);}));
   /* Connector gate: very well / quite well / only a little */
@@ -1207,7 +1406,7 @@ function bind(){
     else if(ch==="linkedin"){e.preventDefault();copyText(txt,`Message copied. Open ${fn}'s profile, tap Message and paste.`+(c.linkedin?"":" (test profile, no LinkedIn link)"));if(c.linkedin)window.open(c.linkedin,"_blank","noopener");}
     else{e.preventDefault();copyText(txt,"Message copied");}}));
   $$("[data-set]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.set;
-    if(k==="open"){S.student.open=x.checked;toast(x.checked?"You're open to roles":"You're hidden from new matches");}
+    if(k==="seeking"){S.prof[S.member].seeking=x.checked;toast(x.checked?"Job search on. You'll get intros too.":"Connector only. Student parts are hidden.");render(true);return;}
     else{S.con[k]=x.checked;toast(k==="paused"?(x.checked?"Requests paused":"Requests back on"):(x.checked?"Weekly digest on":"Instant requests on"));}
     $("#side").innerHTML=sidebar(cur);}));
   const th=$("#thanks");if(th)th.addEventListener("change",()=>{S.con.thanks=th.value;toast("Saved");});
@@ -1222,6 +1421,7 @@ function bind(){
     const how=$$("input[name=how]:checked",af).map(i=>i.value);
     if(!how.length){$("#howErr").hidden=false;$("#howSet").focus();return;}
     X.how=how;X.howLong={};how.forEach(h=>{const s=$(`.opt.how[data-how="${h}"] select`,af);if(s&&s.value)X.howLong[h]=s.value;});
+    X.stand=$$("input[name=stand]:checked",af).map(i=>i.value);
     X.note=$("#v-note").value.trim()||"Happy to introduce you two.";X.kind=(af.querySelector("input[name=kind]:checked")||{}).value||"intro";X.snoozed=false;X.channel=null;X.stage=2;
     toast(X.kind==="vouch"?"Vouched. Now send the intro.":"Approved. Now send the intro.");render();});
   dropZone("csvDrop","csv","csvName",f=>toast(f.name+" added. The mockup doesn't read the file."));
@@ -1235,15 +1435,14 @@ function commands(){
   if(S.searched)LIST().forEach(c=>L.push({g:"Students",ic:"person",t:c.name,s:`fit ${c.fit} · closest ${tname(c.ties[0].who)} ${c.ties[0].score}`,run:()=>{S.selected=c.id;go("matches");render();}}));
   L.push({g:"Actions",ic:"search",t:"Scan networks for Lobo",s:"Step 2",run:()=>{if(cur!=="brief"){go("brief");setTimeout(scan,60);}else scan();}});
   if(S.searched&&(!S.intro||S.intro.declined))L.push({g:"Actions",ic:"send",t:`Request intro for ${cand(S.selected).name}`,s:"Step 4",run:()=>A.ask()});
-  L.push({g:"Actions",ic:"keyboard",t:"Keyboard shortcuts",s:"?",run:()=>openKeys()});
   L.push({g:"Actions",ic:"restart",t:"Restart the demo",s:"",run:()=>A.reset()});
   return L;
 }
 let pal=null;
 function openPalette(){
-  if(LINK)return;
+  if(LINK||cur==="home")return;
   closeOverlay();const prev=document.activeElement;
-  $("#overlay").innerHTML=`<div class="scrim" id="scrim"><div class="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="in">${I("search")}<input id="palIn" placeholder="Search pages, students and actions" autocomplete="off" aria-controls="palList"></div><div class="pal-list" id="palList" role="listbox"></div><div class="pal-foot"><span>${K("↑")}${K("↓")} move</span><span>${K("↩")} open</span><span>${K("esc")} close</span></div></div></div>`;
+  $("#overlay").innerHTML=`<div class="scrim" id="scrim"><div class="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="in">${I("search")}<input id="palIn" placeholder="Search pages, students and actions" autocomplete="off" aria-controls="palList"></div><div class="pal-list" id="palList" role="listbox"></div></div></div>`;
   pal={i:0,items:[],prev};
   const draw=()=>{const q=$("#palIn").value.trim().toLowerCase();pal.items=commands().filter(c=>!q||(c.t+" "+c.s+" "+c.g).toLowerCase().includes(q));pal.i=Math.min(pal.i,Math.max(pal.items.length-1,0));let g="";
     $("#palList").innerHTML=pal.items.length?pal.items.map((c,i)=>{const h=c.g!==g?`<div class="pal-g">${c.g}</div>`:"";g=c.g;return `${h}<div class="pal-i ${i===pal.i?"on":""}" data-i="${i}" role="option" aria-selected="${i===pal.i}">${I(c.ic)}<span>${esc(c.t)}</span><small>${esc(c.s)}</small></div>`}).join(""):`<div class="empty" style="padding:24px">No results for “${esc(q)}”</div>`;
@@ -1257,8 +1456,8 @@ function openPalette(){
 function runPal(i){const c=pal&&pal.items[i];closeOverlay();c&&c.run();}
 function openKeys(){
   closeOverlay();
-  const rows=[["Command palette","⌘K"],["Primary action","⌘↩"],["Startup view","1"],["Connector view","2"],["Student view","3"],["Next student","↓ or J"],["Previous student","↑ or K"],["Save student","S"],["Copy intro message","⌘⇧C"],["New brief","N"],["Overview","G"],["Close","esc"]];
-  $("#overlay").innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Keyboard shortcuts</h3><button class="btn plain" data-close aria-label="Close">${I("x")}</button></div><div class="keys">${rows.map(([l,k])=>`<div><span>${l}</span>${k.split(" or ").map(x=>K(x)).join(" ")}</div>`).join("")}</div></div></div>`;
+  const rows=[["Command palette","⌘K"],["Primary action","⌘↩"],["Startup view","1"],["Member view","2"],["Next student","↓ or J"],["Previous student","↑ or K"],["Save student","S"],["Copy intro message","⌘⇧C"],["New brief","N"],["Overview","G"],["Close","esc"]];
+  $("#overlay").innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Keyboard shortcuts</h3><button class="btn plain" data-close aria-label="Close">${I("x")}</button></div><div class="keys">${rows.map(([l,k])=>`<div><span>${l}</span>${k.split(" or ").map(x=>Kx(x)).join(" ")}</div>`).join("")}</div></div></div>`;
   $("#scrim").addEventListener("mousedown",e=>{if(e.target.id==="scrim"||e.target.closest("[data-close]"))closeOverlay();});
 }
 function closeOverlay(){if(!$("#overlay").innerHTML)return;$("#overlay").innerHTML="";if(pal&&pal.prev&&pal.prev.focus)pal.prev.focus();pal=null;}
@@ -1279,11 +1478,11 @@ document.addEventListener("keydown",e=>{
   if(mod&&e.shiftKey&&k.toLowerCase()==="c"&&$("#draft")){e.preventDefault();A.copy();return;}
   const t=e.target,typing=t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
   if(typing||mod||e.altKey||LINK)return;
-  const roleMap={"1":"brief","2":"connector","3":"student"};
+  const roleMap={"1":"dash","2":"mhome"};
   if(roleMap[k]){e.preventDefault();go(roleMap[k]);return;}
   if(k==="?"){e.preventDefault();openKeys();return;}
   if(k==="n"||k==="N"){go("brief");return;}
-  if(k==="g"||k==="G"){go("home");return;}
+  if(k==="g"||k==="G"){go("dash");return;}
   if(cur==="matches"&&S.searched&&!S.loading){
     const Lc=LIST(),i=Lc.findIndex(c=>c.id===S.selected);
     if(k==="ArrowDown"||k==="j"){e.preventDefault();S.selected=Lc[Math.min(i+1,Lc.length-1)].id;render(true);$(".item.on").scrollIntoView({block:"nearest"});}
